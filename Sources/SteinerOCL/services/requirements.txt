@@ -1,0 +1,7 @@
+flask
+numpy
+spacy
+sentence-transformers
+scikit-learn
+torch
+werkzeug

@@ -1,0 +1,520 @@
+@startuml miniJava
+
+' classes '
+enum AccessLevel{
+    PRIVATE
+    PROTECTED
+    PUBLIC
+}
+
+class Program{
+    name: EString
+}
+
+class Import{
+    importedNamespace: EString
+}
+
+class TypeDeclaration{
+    accessLevel: AccessLevel
+}
+
+class Clazz{
+    isabstract: EBoolean
+}
+
+class Interface{}
+
+class Member{
+    access: AccessLevel
+}
+
+class Method{
+    isabstract: EBoolean
+    isstatic: EBoolean
+}
+
+class Parameter{}
+
+class Field{}
+
+class Block{}
+
+class Statement{}
+
+class PrintStatement{}
+
+class Return{}
+
+class IfStatement{}
+
+class WhileStatement{}
+
+class ForStatement{}
+
+class TypeRef{}
+
+class SingleTypeRef{}
+
+class ClassRef{}
+
+class NamedElement{
+    name: EString
+}
+
+class TypedDeclaration{}
+
+class Symbol{}
+
+class VariableDeclaration{}
+
+class Assignment{}
+
+class Assignee{}
+
+class Expression{}
+
+class ArrayTypeRef{}
+
+class IntegerTypeRef{}
+
+class BooleanTypeRef{}
+
+class StringTypeRef{}
+
+class VoidTypeRef{}
+
+class Or{}
+
+class And{}
+
+class Equality{}
+
+class Inequality{}
+
+class SuperiorOrEqual{}
+
+class InferiorOrEqual{}
+
+class Superior{}
+
+class Inferior{}
+
+class Plus{}
+
+class Minus{}
+
+class Multiplication{}
+
+class Division{}
+
+class ArrayAccess{}
+
+class ArrayLength{}
+
+class Not{}
+
+class Neg{}
+
+class FieldAccess{}
+
+class MethodCall{}
+
+class StringConstant{
+    value: EString
+}
+
+class IntConstant{
+    value: EInt
+}
+
+class BoolConstant{
+    value: EString
+}
+
+class This{}
+
+class Super{}
+
+class Null{}
+
+class NewObject{}
+
+class NewArray{}
+
+class SymbolRef{}
+
+class Context{}
+
+class Value{}
+
+class IntegerValue{
+    value: EInt
+}
+
+class SymbolBinding{}
+
+class FieldBinding{}
+
+class StringValue{
+    value: EString
+}
+
+class BooleanValue{
+    value: EBoolean
+}
+
+class OutputStream{
+    stream: EString
+}
+
+class State{}
+
+class Frame{}
+
+class NullValue{}
+
+abstract class Call{}
+
+class NewCall{}
+
+class MethodCall2{}
+
+class ObjectInstance{}
+
+class ArrayInstance{
+    size: EInt
+}
+
+class ObjectRefValue{}
+
+class ArrayRefValue{}
+
+class SymbolToSymbolBindingMap{}
+
+class ClazzToMethodMap{}
+
+class Modulo{}
+
+' associations '
+Program --> "imports *" Import
+
+Program --> "classes *" TypeDeclaration
+
+Program --> "state 0..1" State
+
+TypeDeclaration --> "implementz *" Interface
+
+TypeDeclaration --> "members *" Member
+
+Clazz --> "superClass 0..1" Clazz
+
+Method --> "params *" Parameter
+
+Method --> "body 0..1" Block
+
+Method --> "cache *" ClazzToMethodMap
+
+Field --> "defaultValue 0..1" Expression
+
+Block --> "statements *" Statement
+
+PrintStatement --> "expression 0..1" Expression
+
+Return --> "expression 0..1" Expression
+
+IfStatement --> "expression 0..1" Expression
+
+IfStatement --> "thenBlock 0..1" Block
+
+IfStatement --> "elseBlock 0..1" Block
+
+WhileStatement --> "condition 0..1" Expression
+
+WhileStatement --> "block 0..1" Block
+
+ForStatement --> "declaration 0..1" Assignment
+
+ForStatement --> "condition 0..1" Expression
+
+ForStatement --> "progression 0..1" Assignment
+
+ForStatement --> "block 0..1" Block
+
+ClassRef --> "referencedClass 0..1" TypeDeclaration
+
+TypedDeclaration --> "typeRef 0..1" TypeRef
+
+Assignment --> "assignee 0..1" Assignee
+
+Assignment --> "value 0..1" Expression
+
+ArrayTypeRef --> "typeRef 0..1" SingleTypeRef
+
+Or --> "left 0..1" Expression
+
+Or --> "right 0..1" Expression
+
+And --> "left 0..1" Expression
+
+And --> "right 0..1" Expression
+
+Equality --> "left 0..1" Expression
+
+Equality --> "right 0..1" Expression
+
+Inequality --> "left 0..1" Expression
+
+Inequality --> "right 0..1" Expression
+
+SuperiorOrEqual --> "left 0..1" Expression
+
+SuperiorOrEqual --> "right 0..1" Expression
+
+InferiorOrEqual --> "left 0..1" Expression
+
+InferiorOrEqual --> "right 0..1" Expression
+
+Superior --> "left 0..1" Expression
+
+Superior --> "right 0..1" Expression
+
+Inferior --> "left 0..1" Expression
+
+Inferior --> "right 0..1" Expression
+
+Plus --> "left 0..1" Expression
+
+Plus --> "right 0..1" Expression
+
+Minus --> "left 0..1" Expression
+
+Minus --> "right 0..1" Expression
+
+Multiplication --> "left 0..1" Expression
+
+Multiplication --> "right 0..1" Expression
+
+Division --> "left 0..1" Expression
+
+Division --> "right 0..1" Expression
+
+ArrayAccess --> "object 0..1" Expression
+
+ArrayAccess --> "index 0..1" Expression
+
+ArrayLength --> "array 0..1" Expression
+
+Not --> "expression 0..1" Expression
+
+Neg --> "expression 0..1" Expression
+
+FieldAccess --> "receiver 0..1" Expression
+
+FieldAccess --> "field 0..1" Field
+
+MethodCall --> "receiver 0..1" Expression
+
+MethodCall --> "method 0..1" Method
+
+MethodCall --> "args *" Expression
+
+NewObject --> "type 0..1" Clazz
+
+NewObject --> "args *" Expression
+
+NewArray --> "type 0..1" TypeRef
+
+NewArray --> "size 0..1" Expression
+
+SymbolRef --> "symbol 0..1" Symbol
+
+Context --> "bindings *" SymbolBinding
+
+Context "parentContext 0..1" -- "childContext 0..1" Context
+
+Context --> "cache *" SymbolToSymbolBindingMap
+
+SymbolBinding --> "value 0..1" Value
+
+SymbolBinding --> "symbol 1" Symbol
+
+FieldBinding --> "field 1" Field
+
+FieldBinding --> "value 0..1" Value
+
+State --> "rootFrame 0..1" Frame
+
+State --> "objectsHeap *" ObjectInstance
+
+State --> "outputStream 0..1" OutputStream
+
+State --> "arraysHeap *" ArrayInstance
+
+State --> "contextCache 0..1" Context
+
+State --> "frameCache 0..1" Frame
+
+Frame --> "call 0..1" Call
+
+Frame --> "instance 0..1" ObjectInstance
+
+Frame "childFrame 0..1" -- "parentFrame 0..1" Frame
+
+Frame --> "rootContext 0..1" Context
+
+Frame --> "returnValue 0..1" Value
+
+NewCall --> "newz 1" NewObject
+
+MethodCall2 --> "methodcall 1" MethodCall
+
+ObjectInstance --> "fieldbindings *" FieldBinding
+
+ObjectInstance --> "type 1" Clazz
+
+ArrayInstance --> "value *" Value
+
+ObjectRefValue --> "instance 0..1" ObjectInstance
+
+ArrayRefValue --> "instance 0..1" ArrayInstance
+
+SymbolToSymbolBindingMap --> "key 0..1" Symbol
+
+SymbolToSymbolBindingMap --> "value 0..1" SymbolBinding
+
+ClazzToMethodMap --> "key 0..1" Clazz
+
+ClazzToMethodMap --> "value 0..1" Method
+
+Modulo --> "left 0..1" Expression
+
+Modulo --> "right 0..1" Expression
+
+TypeDeclaration --|> NamedElement
+
+Clazz --|> TypeDeclaration
+
+Interface --|> TypeDeclaration
+
+Member --|> TypedDeclaration
+
+Method --|> Member
+
+Parameter --|> Symbol
+
+Field --|> Member
+
+Block --|> Statement
+
+PrintStatement --|> Statement
+
+Return --|> Statement
+
+IfStatement --|> Statement
+
+WhileStatement --|> Statement
+
+ForStatement --|> Statement
+
+SingleTypeRef --|> TypeRef
+
+ClassRef --|> SingleTypeRef
+
+TypedDeclaration --|> NamedElement
+
+Symbol --|> TypedDeclaration
+
+VariableDeclaration --|> Symbol
+
+VariableDeclaration --|> Assignee
+
+Assignment --|> Statement
+
+Expression --|> Statement
+
+Expression --|> Assignee
+
+ArrayTypeRef --|> TypeRef
+
+IntegerTypeRef --|> SingleTypeRef
+
+BooleanTypeRef --|> SingleTypeRef
+
+StringTypeRef --|> SingleTypeRef
+
+VoidTypeRef --|> SingleTypeRef
+
+Or --|> Expression
+
+And --|> Expression
+
+Equality --|> Expression
+
+Inequality --|> Expression
+
+SuperiorOrEqual --|> Expression
+
+InferiorOrEqual --|> Expression
+
+Superior --|> Expression
+
+Inferior --|> Expression
+
+Plus --|> Expression
+
+Minus --|> Expression
+
+Multiplication --|> Expression
+
+Division --|> Expression
+
+ArrayAccess --|> Expression
+
+ArrayLength --|> Expression
+
+Not --|> Expression
+
+Neg --|> Expression
+
+FieldAccess --|> Expression
+
+MethodCall --|> Expression
+
+StringConstant --|> Expression
+
+IntConstant --|> Expression
+
+BoolConstant --|> Expression
+
+This --|> Expression
+
+Super --|> Expression
+
+Null --|> Expression
+
+NewObject --|> Expression
+
+NewArray --|> Expression
+
+SymbolRef --|> Expression
+
+IntegerValue --|> Value
+
+StringValue --|> Value
+
+BooleanValue --|> Value
+
+NullValue --|> Value
+
+NewCall --|> Call
+
+MethodCall2 --|> Call
+
+ObjectRefValue --|> Value
+
+ArrayRefValue --|> Value
+
+Modulo --|> Expression
+
+@enduml

@@ -1,0 +1,16 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.netrc
+
+# Python
+Sources/SteinerOCL/services/.venv/
+Sources/SteinerOCL/services/models/
+Sources/SteinerOCL/services/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo

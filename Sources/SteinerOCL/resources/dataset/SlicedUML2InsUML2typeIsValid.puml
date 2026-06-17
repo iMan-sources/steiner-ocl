@@ -1,0 +1,280 @@
+@startuml SlicedUML2InsUML2typeIsValid
+
+' classes '
+enum ParameterDirectionKind{
+    in
+    inout
+    out
+    return
+}
+
+class Parameter{
+    direction: ParameterDirectionKind
+}
+
+class Interface{}
+
+class Actor{}
+
+class ActivityParameterNode{}
+
+class Node{}
+
+class StructuredClassifier{}
+
+class InformationItem{}
+
+class Property{}
+
+class Component{}
+
+class DeploymentSpecification{}
+
+class Activity{}
+
+class TimeInterval{}
+
+class LiteralBoolean{}
+
+class Artifact{}
+
+class ExpansionNode{}
+
+class OpaqueExpression{}
+
+class Enumeration{}
+
+class Signal{}
+
+class Pin{}
+
+class Extension{}
+
+class StateMachine{}
+
+class InstanceValue{}
+
+class DataType{}
+
+class Behavior{}
+
+class LiteralSpecification{}
+
+class OutputPin{}
+
+class StructuralFeature{}
+
+class ValuePin{}
+
+class CentralBufferNode{}
+
+class Interaction{}
+
+class ParameterableClassifier{}
+
+class EncapsulatedClassifier{}
+
+class PrimitiveType{}
+
+class LiteralInteger{}
+
+class ExtensionEnd{}
+
+class Duration{}
+
+class TypedElement{}
+
+class UseCase{}
+
+class LiteralUnlimitedNatural{}
+
+class DataStoreNode{}
+
+class LiteralNull{}
+
+class LiteralString{}
+
+class Class{}
+
+class Interval{}
+
+class Device{}
+
+class CommunicationPath{}
+
+class Type{}
+
+class Stereotype{}
+
+class InputPin{}
+
+class TimeExpression{}
+
+class Association{}
+
+class Operation{}
+
+class ProtocolStateMachine{}
+
+class Collaboration{}
+
+class TemplateableClassifier{}
+
+class AssociationClass{}
+
+class ValueSpecification{}
+
+class Port{}
+
+class Expression{}
+
+class Classifier{}
+
+class ObjectNode{}
+
+class DurationInterval{}
+
+class Variable{}
+
+class ExecutionEnvironment{}
+
+class BehavioredClassifier{}
+
+' associations '
+TypedElement --> "type 0..1" Type
+
+Operation --> "ownedParameter *" Parameter
+
+Parameter --|> TypedElement
+
+Interface --|> Classifier
+
+Actor --|> Classifier
+
+ActivityParameterNode --|> ObjectNode
+
+Node --|> Class
+
+StructuredClassifier --|> Classifier
+
+InformationItem --|> Classifier
+
+Property --|> StructuralFeature
+
+Component --|> Class
+
+DeploymentSpecification --|> Artifact
+
+Activity --|> Behavior
+
+TimeInterval --|> Interval
+
+LiteralBoolean --|> LiteralSpecification
+
+Artifact --|> Classifier
+
+ExpansionNode --|> ObjectNode
+
+OpaqueExpression --|> ValueSpecification
+
+Enumeration --|> DataType
+
+Signal --|> Classifier
+
+Pin --|> ObjectNode
+
+Extension --|> Association
+
+StateMachine --|> Behavior
+
+InstanceValue --|> ValueSpecification
+
+DataType --|> Classifier
+
+Behavior --|> Class
+
+LiteralSpecification --|> ValueSpecification
+
+OutputPin --|> Pin
+
+StructuralFeature --|> TypedElement
+
+ValuePin --|> InputPin
+
+CentralBufferNode --|> ObjectNode
+
+Interaction --|> Behavior
+
+ParameterableClassifier --|> Classifier
+
+EncapsulatedClassifier --|> StructuredClassifier
+
+PrimitiveType --|> DataType
+
+LiteralInteger --|> LiteralSpecification
+
+ExtensionEnd --|> Property
+
+Duration --|> ValueSpecification
+
+UseCase --|> BehavioredClassifier
+
+LiteralUnlimitedNatural --|> LiteralSpecification
+
+DataStoreNode --|> CentralBufferNode
+
+LiteralNull --|> LiteralSpecification
+
+LiteralString --|> LiteralSpecification
+
+Class --|> BehavioredClassifier
+
+Class --|> EncapsulatedClassifier
+
+Interval --|> ValueSpecification
+
+Device --|> Node
+
+CommunicationPath --|> Association
+
+Stereotype --|> Class
+
+InputPin --|> Pin
+
+TimeExpression --|> ValueSpecification
+
+Association --|> Classifier
+
+Operation --|> TypedElement
+
+ProtocolStateMachine --|> StateMachine
+
+Collaboration --|> BehavioredClassifier
+
+Collaboration --|> StructuredClassifier
+
+TemplateableClassifier --|> Classifier
+
+AssociationClass --|> Class
+
+AssociationClass --|> Association
+
+ValueSpecification --|> TypedElement
+
+Port --|> Property
+
+Expression --|> OpaqueExpression
+
+Classifier --|> Type
+
+ObjectNode --|> TypedElement
+
+DurationInterval --|> Interval
+
+Variable --|> TypedElement
+
+ExecutionEnvironment --|> Node
+
+BehavioredClassifier --|> Classifier
+
+@enduml

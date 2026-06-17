@@ -1,0 +1,845 @@
+@startuml SlicedUML2InsHTMLsubsetRequiresDifferentName
+
+' classes '
+class ReadLinkObjectEndAction{}
+
+class ApplyFunctionAction{}
+
+class PrimitiveType{}
+
+class FinalNode{}
+
+class ActivityFinalNode{}
+
+class BehavioralFeature{}
+
+class SignalTrigger{}
+
+class Realization{}
+
+class RedefinableTemplateSignature{}
+
+class CreateObjectAction{}
+
+class PrimitiveFunction{}
+
+class ReadExtentAction{}
+
+class Transition{}
+
+class Operation{}
+
+class CollaborationOccurrence{}
+
+class OutputPin{}
+
+class ObjectFlow{}
+
+class RedefinableElement{}
+
+class Interaction{}
+
+class AcceptEventAction{}
+
+class FinalState{}
+
+class ReadIsClassifiedObjectAction{}
+
+class Profile{}
+
+class WriteVariableAction{}
+
+class MessageEnd{}
+
+class UseCase{}
+
+class Association{}
+
+class ActivityEdge{}
+
+class LinkAction{}
+
+class CallOperationAction{}
+
+class StructuredClassifier{}
+
+class DurationConstraint{}
+
+class TypedElement{}
+
+class Deployment{}
+
+class ExtensionEnd{}
+
+class Stop{}
+
+class ClearAssociationAction{}
+
+class Include{}
+
+class ReclassifyObjectAction{}
+
+class Usage{}
+
+class ActivityNode{}
+
+class Pseudostate{}
+
+class Message{}
+
+class InteractionOccurrence{}
+
+class ParameterSet{}
+
+class Duration{}
+
+class DataType{}
+
+class InformationItem{}
+
+class ExecutionOccurrence{}
+
+class Device{}
+
+class ObjectNode{}
+
+class GeneralizationSet{}
+
+class Dependency{}
+
+class PackageableElement{}
+
+class TestIdentityAction{}
+
+class ReadLinkAction{}
+
+class Parameter{}
+
+class ReadSelfAction{}
+
+class ValueSpecification{}
+
+class LiteralBoolean{}
+
+class Classifier{}
+
+class Signal{}
+
+class Component{}
+
+class DurationObservationAction{}
+
+class InteractionOperand{}
+
+class CreateLinkAction{}
+
+class Expression{}
+
+class Stereotype{}
+
+class ChangeTrigger{}
+
+class RaiseExceptionAction{}
+
+class Interface{}
+
+class Constraint{}
+
+class RemoveStructuralFeatureValueAction{}
+
+class AcceptCallAction{}
+
+class Extension{}
+
+class FlowFinalNode{}
+
+class Port{}
+
+class Enumeration{}
+
+class LiteralNull{}
+
+class ExpansionNode{}
+
+class TimeTrigger{}
+
+class Vertex{}
+
+class AnyTrigger{}
+
+class InteractionConstraint{}
+
+class ExpansionRegion{}
+
+class ProtocolTransition{}
+
+class Collaboration{}
+
+class CombinedFragment{}
+
+class ReadLinkObjectEndQualifierAction{}
+
+class InstanceValue{}
+
+class MessageTrigger{}
+
+class CallBehaviorAction{}
+
+class Region{}
+
+class TemplateableClassifier{}
+
+class ProtocolStateMachine{}
+
+class Connector{}
+
+class TimeInterval{}
+
+class AddStructuralFeatureValueAction{}
+
+class DecisionNode{}
+
+class ConnectionPointReference{}
+
+class PartDecomposition{}
+
+class Permission{}
+
+class TimeExpression{}
+
+class DeploymentTarget{}
+
+class Pin{}
+
+class Behavior{}
+
+class Reception{}
+
+class Implementation{}
+
+class ReplyAction{}
+
+class EncapsulatedClassifier{}
+
+class Gate{}
+
+class InitialNode{}
+
+class LiteralSpecification{}
+
+class Class{}
+
+class SendObjectAction{}
+
+class CallTrigger{}
+
+class BehavioredClassifier{}
+
+class Type{}
+
+class DataStoreNode{}
+
+class Action{}
+
+class BroadcastSignalAction{}
+
+class VariableAction{}
+
+class LiteralString{}
+
+class InputPin{}
+
+class ClearStructuralFeatureAction{}
+
+class Extend{}
+
+class InstanceSpecification{}
+
+class TimeObservationAction{}
+
+class AddVariableValueAction{}
+
+class ExecutableNode{}
+
+class Lifeline{}
+
+class MergeNode{}
+
+class Variable{}
+
+class StateMachine{}
+
+class InformationFlow{}
+
+class Package{}
+
+class ControlNode{}
+
+class ForkNode{}
+
+class StructuralFeature{}
+
+class ReadStructuralFeatureAction{}
+
+class ActivityPartition{}
+
+class Property{}
+
+class InvocationAction{}
+
+class DurationInterval{}
+
+class Activity{}
+
+class Model{}
+
+class WriteStructuralFeatureAction{}
+
+class InteractionFragment{}
+
+class StructuralFeatureAction{}
+
+class LiteralUnlimitedNatural{}
+
+class Continuation{}
+
+class CommunicationPath{}
+
+class ActivityParameterNode{}
+
+class DestroyLinkAction{}
+
+class DeploymentSpecification{}
+
+class ReadVariableAction{}
+
+class StateInvariant{}
+
+class ClearVariableAction{}
+
+class DestroyObjectAction{}
+
+class ExtensionPoint{}
+
+class Trigger{}
+
+class WriteLinkAction{}
+
+class Artifact{}
+
+class CreateLinkObjectAction{}
+
+class DeployedArtifact{}
+
+class LiteralInteger{}
+
+class StartOwnedBehaviorAction{}
+
+class EventOccurrence{}
+
+class CallAction{}
+
+class CentralBufferNode{}
+
+class Manifestation{}
+
+class Feature{}
+
+class ParameterableClassifier{}
+
+class NamedElement{
+    name: EString
+}
+
+class Node{}
+
+class AssociationClass{}
+
+class TimeConstraint{}
+
+class ControlFlow{}
+
+class EnumerationLiteral{}
+
+class Namespace{}
+
+class GeneralOrdering{}
+
+class ValuePin{}
+
+class Substitution{}
+
+class JoinNode{}
+
+class ExecutionEnvironment{}
+
+class SendSignalAction{}
+
+class State{}
+
+class OpaqueExpression{}
+
+class Interval{}
+
+class ConditionalNode{}
+
+class LoopNode{}
+
+class Abstraction{}
+
+class StructuredActivityNode{}
+
+class ConnectableElement{}
+
+class RemoveVariableValueAction{}
+
+class Actor{}
+
+class IntervalConstraint{}
+
+' associations '
+Property --> "subsettedProperty *" Property
+
+ReadLinkObjectEndAction --|> Action
+
+ApplyFunctionAction --|> Action
+
+PrimitiveType --|> DataType
+
+FinalNode --|> ControlNode
+
+ActivityFinalNode --|> FinalNode
+
+BehavioralFeature --|> Namespace
+
+BehavioralFeature --|> Feature
+
+SignalTrigger --|> MessageTrigger
+
+Realization --|> Abstraction
+
+RedefinableTemplateSignature --|> RedefinableElement
+
+CreateObjectAction --|> Action
+
+PrimitiveFunction --|> PackageableElement
+
+ReadExtentAction --|> Action
+
+Transition --|> RedefinableElement
+
+Operation --|> BehavioralFeature
+
+Operation --|> TypedElement
+
+CollaborationOccurrence --|> NamedElement
+
+OutputPin --|> Pin
+
+ObjectFlow --|> ActivityEdge
+
+RedefinableElement --|> NamedElement
+
+Interaction --|> Behavior
+
+Interaction --|> InteractionFragment
+
+AcceptEventAction --|> Action
+
+FinalState --|> State
+
+ReadIsClassifiedObjectAction --|> Action
+
+Profile --|> Package
+
+WriteVariableAction --|> VariableAction
+
+MessageEnd --|> NamedElement
+
+UseCase --|> BehavioredClassifier
+
+Association --|> Classifier
+
+ActivityEdge --|> RedefinableElement
+
+LinkAction --|> Action
+
+CallOperationAction --|> CallAction
+
+StructuredClassifier --|> Classifier
+
+DurationConstraint --|> IntervalConstraint
+
+TypedElement --|> NamedElement
+
+Deployment --|> Dependency
+
+ExtensionEnd --|> Property
+
+Stop --|> EventOccurrence
+
+ClearAssociationAction --|> Action
+
+Include --|> NamedElement
+
+ReclassifyObjectAction --|> Action
+
+Usage --|> Dependency
+
+ActivityNode --|> RedefinableElement
+
+Pseudostate --|> Vertex
+
+Message --|> NamedElement
+
+InteractionOccurrence --|> InteractionFragment
+
+ParameterSet --|> NamedElement
+
+Duration --|> ValueSpecification
+
+DataType --|> Classifier
+
+InformationItem --|> Classifier
+
+ExecutionOccurrence --|> InteractionFragment
+
+Device --|> Node
+
+ObjectNode --|> ActivityNode
+
+ObjectNode --|> TypedElement
+
+GeneralizationSet --|> PackageableElement
+
+Dependency --|> PackageableElement
+
+PackageableElement --|> NamedElement
+
+TestIdentityAction --|> Action
+
+ReadLinkAction --|> LinkAction
+
+Parameter --|> ConnectableElement
+
+Parameter --|> TypedElement
+
+ReadSelfAction --|> Action
+
+ValueSpecification --|> TypedElement
+
+LiteralBoolean --|> LiteralSpecification
+
+Classifier --|> Namespace
+
+Classifier --|> Type
+
+Classifier --|> RedefinableElement
+
+Signal --|> Classifier
+
+Component --|> Class
+
+DurationObservationAction --|> WriteStructuralFeatureAction
+
+InteractionOperand --|> Namespace
+
+InteractionOperand --|> InteractionFragment
+
+CreateLinkAction --|> WriteLinkAction
+
+Expression --|> OpaqueExpression
+
+Stereotype --|> Class
+
+ChangeTrigger --|> Trigger
+
+RaiseExceptionAction --|> Action
+
+Interface --|> Classifier
+
+Constraint --|> PackageableElement
+
+RemoveStructuralFeatureValueAction --|> WriteStructuralFeatureAction
+
+AcceptCallAction --|> AcceptEventAction
+
+Extension --|> Association
+
+FlowFinalNode --|> FinalNode
+
+Port --|> Property
+
+Enumeration --|> DataType
+
+LiteralNull --|> LiteralSpecification
+
+ExpansionNode --|> ObjectNode
+
+TimeTrigger --|> Trigger
+
+Vertex --|> NamedElement
+
+AnyTrigger --|> MessageTrigger
+
+InteractionConstraint --|> Constraint
+
+ExpansionRegion --|> StructuredActivityNode
+
+ProtocolTransition --|> Transition
+
+Collaboration --|> BehavioredClassifier
+
+Collaboration --|> StructuredClassifier
+
+CombinedFragment --|> InteractionFragment
+
+ReadLinkObjectEndQualifierAction --|> Action
+
+InstanceValue --|> ValueSpecification
+
+MessageTrigger --|> Trigger
+
+CallBehaviorAction --|> CallAction
+
+Region --|> Namespace
+
+Region --|> RedefinableElement
+
+TemplateableClassifier --|> Classifier
+
+ProtocolStateMachine --|> StateMachine
+
+Connector --|> Feature
+
+TimeInterval --|> Interval
+
+AddStructuralFeatureValueAction --|> WriteStructuralFeatureAction
+
+DecisionNode --|> ControlNode
+
+ConnectionPointReference --|> Vertex
+
+PartDecomposition --|> InteractionOccurrence
+
+Permission --|> Dependency
+
+TimeExpression --|> ValueSpecification
+
+DeploymentTarget --|> NamedElement
+
+Pin --|> ObjectNode
+
+Behavior --|> Class
+
+Reception --|> BehavioralFeature
+
+Implementation --|> Realization
+
+ReplyAction --|> Action
+
+EncapsulatedClassifier --|> StructuredClassifier
+
+Gate --|> MessageEnd
+
+InitialNode --|> ControlNode
+
+LiteralSpecification --|> ValueSpecification
+
+Class --|> BehavioredClassifier
+
+Class --|> EncapsulatedClassifier
+
+SendObjectAction --|> InvocationAction
+
+CallTrigger --|> MessageTrigger
+
+BehavioredClassifier --|> Classifier
+
+Type --|> PackageableElement
+
+DataStoreNode --|> CentralBufferNode
+
+Action --|> ExecutableNode
+
+BroadcastSignalAction --|> InvocationAction
+
+VariableAction --|> Action
+
+LiteralString --|> LiteralSpecification
+
+InputPin --|> Pin
+
+ClearStructuralFeatureAction --|> StructuralFeatureAction
+
+Extend --|> NamedElement
+
+InstanceSpecification --|> PackageableElement
+
+InstanceSpecification --|> DeploymentTarget
+
+InstanceSpecification --|> DeployedArtifact
+
+TimeObservationAction --|> WriteStructuralFeatureAction
+
+AddVariableValueAction --|> WriteVariableAction
+
+ExecutableNode --|> ActivityNode
+
+Lifeline --|> NamedElement
+
+MergeNode --|> ControlNode
+
+Variable --|> ConnectableElement
+
+Variable --|> TypedElement
+
+StateMachine --|> Behavior
+
+InformationFlow --|> PackageableElement
+
+Package --|> Namespace
+
+Package --|> PackageableElement
+
+ControlNode --|> ActivityNode
+
+ForkNode --|> ControlNode
+
+StructuralFeature --|> Feature
+
+StructuralFeature --|> TypedElement
+
+ReadStructuralFeatureAction --|> StructuralFeatureAction
+
+ActivityPartition --|> NamedElement
+
+Property --|> StructuralFeature
+
+Property --|> ConnectableElement
+
+Property --|> DeploymentTarget
+
+InvocationAction --|> Action
+
+DurationInterval --|> Interval
+
+Activity --|> Behavior
+
+Model --|> Package
+
+WriteStructuralFeatureAction --|> StructuralFeatureAction
+
+InteractionFragment --|> NamedElement
+
+StructuralFeatureAction --|> Action
+
+LiteralUnlimitedNatural --|> LiteralSpecification
+
+Continuation --|> InteractionFragment
+
+CommunicationPath --|> Association
+
+ActivityParameterNode --|> ObjectNode
+
+DestroyLinkAction --|> WriteLinkAction
+
+DeploymentSpecification --|> Artifact
+
+ReadVariableAction --|> VariableAction
+
+StateInvariant --|> InteractionFragment
+
+ClearVariableAction --|> VariableAction
+
+DestroyObjectAction --|> Action
+
+ExtensionPoint --|> RedefinableElement
+
+Trigger --|> NamedElement
+
+WriteLinkAction --|> LinkAction
+
+Artifact --|> Classifier
+
+Artifact --|> DeployedArtifact
+
+CreateLinkObjectAction --|> CreateLinkAction
+
+DeployedArtifact --|> NamedElement
+
+LiteralInteger --|> LiteralSpecification
+
+StartOwnedBehaviorAction --|> Action
+
+EventOccurrence --|> InteractionFragment
+
+EventOccurrence --|> MessageEnd
+
+CallAction --|> InvocationAction
+
+CentralBufferNode --|> ObjectNode
+
+Manifestation --|> Abstraction
+
+Feature --|> RedefinableElement
+
+ParameterableClassifier --|> Classifier
+
+Node --|> Class
+
+Node --|> DeploymentTarget
+
+AssociationClass --|> Class
+
+AssociationClass --|> Association
+
+TimeConstraint --|> IntervalConstraint
+
+ControlFlow --|> ActivityEdge
+
+EnumerationLiteral --|> InstanceSpecification
+
+Namespace --|> NamedElement
+
+GeneralOrdering --|> NamedElement
+
+ValuePin --|> InputPin
+
+Substitution --|> Realization
+
+JoinNode --|> ControlNode
+
+ExecutionEnvironment --|> Node
+
+SendSignalAction --|> InvocationAction
+
+State --|> Namespace
+
+State --|> RedefinableElement
+
+State --|> Vertex
+
+OpaqueExpression --|> ValueSpecification
+
+Interval --|> ValueSpecification
+
+ConditionalNode --|> StructuredActivityNode
+
+LoopNode --|> StructuredActivityNode
+
+Abstraction --|> Dependency
+
+StructuredActivityNode --|> Action
+
+StructuredActivityNode --|> Namespace
+
+ConnectableElement --|> NamedElement
+
+RemoveVariableValueAction --|> WriteVariableAction
+
+Actor --|> Classifier
+
+IntervalConstraint --|> Constraint
+
+@enduml

@@ -1,0 +1,469 @@
+@startuml SQL2003_V3
+
+' classes '
+enum BinaryStringTypes{
+    BINARYLARGEOBJECT
+    BINARY
+    BINARYVARYING
+}
+
+enum BooleanTypes{
+    BOOLEAN
+}
+
+enum CharacterStringTypes{
+    CHARACTER
+    CHARACTERVARYING
+    CHARACTERLARGEOBJECT
+}
+
+enum DatetimeFeatures{
+    precision
+}
+
+enum DatetimeTypes{
+    DATE
+    TIMEWITHTIMEZONE
+    TIMEWITHOUTTIMEZONE
+    TIMESTAMPWITHOUTTIMEZONE
+    TIMESTAMPWITHTIMEZONE
+}
+
+enum IntervalFeatures{
+    start_leading_precision
+    end_leading_precision
+    leading_precision
+    second_precision
+}
+
+enum IntervalTypes{
+    YEAR_MONTH
+    DAY_HOUR
+    DAY_MINUTE
+    DAY_SECOND
+    HOUR_MINUTE
+    HOUR_SECOND
+    MINUTE_SECOND
+    YEAR
+    MONTH
+    DAY
+    HOUR
+    MINUTE
+    SECOND
+}
+
+enum MatchTypes{
+    SIMPLE
+    PARTIAL
+    TOTAL
+}
+
+enum Multiplier{
+    K
+    M
+    G
+    T
+    P
+}
+
+enum NumericFeatures{
+    precision
+    scale
+    radix
+}
+
+enum NumericRadix{
+    DECIMAL
+    BINARY
+}
+
+enum NumericTypes{
+    NUMERIC
+    DECIMAL
+    SMALLINT
+    INTEGER
+    BIGINT
+    FLOAT
+    REAL
+    DOUBLEPRECISION
+}
+
+enum ParameterMode{
+    IN
+    OUT
+    INOUT
+}
+
+enum ReferentialAction{
+    CASCADE
+    SET_NULL
+    RESTRICT
+    NO_ACTION
+    SET_DEFAULT
+}
+
+enum StringFeatures{
+    length
+    unit
+    multiplier
+}
+
+enum TriggerActionTime{
+    BEFORE
+    AFTER
+}
+
+enum TriggerEvent{
+    INSERT
+    DELETE
+    UPDATE
+}
+
+enum TriggerLevel{
+    ROW_LEVEL
+    STATEMENT_LEVEL
+}
+
+enum Unit{
+    CHARACTERS
+    OCTETS
+}
+
+enum XMLTypes{
+    XMLTYPE
+}
+
+class ARRAY{
+    num_elements: EIntegerObject
+}
+
+class Attribute{
+    default: EString
+}
+
+class BaseTable{}
+
+abstract class BehaviouralComponent{
+    name: EString
+    body: EString
+}
+
+class BinaryStringType{
+    descriptor: BinaryStringTypes
+    length_def: EIntegerObject
+}
+
+class BooleanType{
+    descriptor: BooleanTypes
+}
+
+class CharacterStringType{
+    descriptor: CharacterStringTypes
+    length_def: EIntegerObject
+}
+
+abstract class CollectionType{}
+
+class Column{
+    default: EString
+}
+
+abstract class ColumnConstraint{}
+
+abstract class ConstructedType{
+    name: EString
+}
+
+abstract class DataType{}
+
+class DatetimeFeature{
+    key: DatetimeFeatures
+    value: EString
+}
+
+class DatetimeType{
+    descriptor: DatetimeTypes
+}
+
+class DerivedTable{
+    query_expression: EString
+}
+
+class DistinctType{}
+
+class Domain{
+    name: EString
+    expression: EString
+    default: EString
+}
+
+class DomainConstraint{}
+
+abstract class Feature{}
+
+class Field{}
+
+class Function{}
+
+class IntervalFeature{
+    key: IntervalFeatures
+    value: EString
+}
+
+class IntervalType{
+    descriptor: IntervalTypes
+}
+
+class MULTISET{}
+
+class Method{
+    name: EString
+    body: EString
+}
+
+class MethodParameter{}
+
+class NotNull{}
+
+class NumericFeature{
+    key: NumericFeatures
+    value: EString
+}
+
+class NumericType{
+    descriptor: NumericTypes
+}
+
+abstract class Parameter{
+    name: EString
+}
+
+class ParameterWithMode{
+    mode: ParameterMode
+}
+
+abstract class PredefinedType{}
+
+class PrimaryKey{}
+
+class Procedure{}
+
+class ROW{}
+
+class ReferenceType{}
+
+class ReferentialConstraint{
+    delete_action: ReferentialAction
+    update_action: ReferentialAction
+    match: MatchTypes
+}
+
+abstract class Restriction{}
+
+class Schema{
+    name: EString
+}
+
+class StringFeature{
+    key: StringFeatures
+    value: EString
+}
+
+abstract class StructuralComponent{
+    name: EString
+}
+
+class StructuredType{
+    is_final: EBoolean
+    is_instantiable: EBoolean
+}
+
+abstract class Table{
+    name: EString
+}
+
+class TableCheckConstraint{
+    expression: EString
+}
+
+abstract class TableConstraint{
+    name: EString
+}
+
+class Trigger{
+    name: EString
+}
+
+class TriggerDescriptor{
+    event: TriggerEvent
+    actionTime: TriggerActionTime
+    triggeredAction: EString
+    level: TriggerLevel
+}
+
+class TypedTable{}
+
+class UniqueConstraint{}
+
+abstract class UserDefinedType{
+    name: EString
+}
+
+class View{}
+
+class XMLType{
+    descriptor: XMLTypes
+}
+
+' associations '
+Attribute "structured 1" -- "attributes *" StructuredType
+
+BehaviouralComponent "schema 1" -- "behaviouralComponents *" Schema
+
+BehaviouralComponent "parametersWithMode *" -- "behaviouralComponent 1" ParameterWithMode
+
+CollectionType --> "super_type 0..1" CollectionType
+
+CollectionType --> "type 1" DataType
+
+Column "table 1" -- "columns *" Table
+
+DataType "schema 1" -- "datatypes *" Schema
+
+DistinctType "source_type 1" -- "is_source_of *" PredefinedType
+
+DistinctType --> "features *" Feature
+
+Domain "schema 1" -- "domains *" Schema
+
+Domain "defines *" -- "has_domain 0..1" StructuralComponent
+
+Domain "constraint *" -- "domain 1" DomainConstraint
+
+Field "row 1" -- "fields 1..*" ROW
+
+Function --> "return_type 1" DataType
+
+Method --> "override 0..1" Method
+
+Method "structured 1" -- "methods *" StructuredType
+
+Method --> "return_type 1" DataType
+
+Method "parameters *" -- "method 1" MethodParameter
+
+Parameter --> "type 1" DataType
+
+ROW "super_type 0..1" -- "sub_types *" ROW
+
+ReferenceType --> "type 1" StructuredType
+
+ReferentialConstraint --> "references 1" UniqueConstraint
+
+Restriction "table 1" -- "restrictions *" Table
+
+Restriction "columns 1..*" -- "restrictions *" StructuralComponent
+
+Schema "tables *" -- "schema 1" Table
+
+StructuralComponent --> "type 1" DataType
+
+StructuralComponent "views *" -- "components *" View
+
+StructuralComponent --> "features *" Feature
+
+StructuredType --> "super_type 0..1" StructuredType
+
+StructuredType "typed *" -- "structured 1" TypedTable
+
+Table "views *" -- "tables 1..*" View
+
+Trigger "description 0..1" -- "trigger 1" TriggerDescriptor
+
+Trigger --> "updateColumns 0..1" StructuralComponent
+
+TypedTable "supertable 0..1" -- "subtables *" TypedTable
+
+ARRAY --|> CollectionType
+
+Attribute --|> StructuralComponent
+
+BaseTable --|> Table
+
+BinaryStringType --|> PredefinedType
+
+BooleanType --|> PredefinedType
+
+CharacterStringType --|> PredefinedType
+
+CollectionType --|> ConstructedType
+
+Column --|> StructuralComponent
+
+ColumnConstraint --|> Restriction
+
+ConstructedType --|> DataType
+
+DatetimeFeature --|> Feature
+
+DatetimeType --|> PredefinedType
+
+DerivedTable --|> Table
+
+DistinctType --|> UserDefinedType
+
+DomainConstraint --|> TableConstraint
+
+Field --|> StructuralComponent
+
+Function --|> BehaviouralComponent
+
+IntervalFeature --|> Feature
+
+IntervalType --|> PredefinedType
+
+MULTISET --|> CollectionType
+
+MethodParameter --|> Parameter
+
+NotNull --|> ColumnConstraint
+
+NumericFeature --|> Feature
+
+NumericType --|> PredefinedType
+
+ParameterWithMode --|> Parameter
+
+PredefinedType --|> DataType
+
+PrimaryKey --|> UniqueConstraint
+
+Procedure --|> BehaviouralComponent
+
+ROW --|> ConstructedType
+
+ReferenceType --|> ConstructedType
+
+ReferentialConstraint --|> TableConstraint
+
+StringFeature --|> Feature
+
+StructuredType --|> UserDefinedType
+
+TableCheckConstraint --|> TableConstraint
+
+TableConstraint --|> Restriction
+
+Trigger --|> Restriction
+
+TypedTable --|> BaseTable
+
+UniqueConstraint --|> TableConstraint
+
+UserDefinedType --|> DataType
+
+View --|> DerivedTable
+
+XMLType --|> PredefinedType
+
+@enduml

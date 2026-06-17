@@ -1,0 +1,405 @@
+@startuml Lua
+
+' classes '
+class Chunk{}
+
+class Block{}
+
+class LastStatement{}
+
+class LastStatement_Return{}
+
+class LastStatement_Break{}
+
+class Statement{}
+
+class Statement_Block{}
+
+class Statement_While{}
+
+class Statement_Repeat{}
+
+class Statement_If_Then_Else{}
+
+class Statement_If_Then_Else_ElseIfPart{}
+
+class Statement_For_Numeric{
+    iteratorName: EString
+}
+
+class Statement_For_Generic{
+    names: EString
+}
+
+class Statement_GlobalFunction_Declaration{
+    prefix: EString
+    functionName: EString
+}
+
+class Statement_LocalFunction_Declaration{
+    functionName: EString
+}
+
+class Statement_Local_Variable_Declaration{
+    variableNames: EString
+}
+
+class Statement_FunctioncallOrAssignment{}
+
+class Expression{}
+
+class Expression_Nil{}
+
+class Expression_True{}
+
+class Expression_False{}
+
+class Expression_Number{
+    value: EDouble
+}
+
+class Expression_VarArgs{}
+
+class Expression_String{
+    value: EString
+}
+
+class Expression_Function{}
+
+class Expression_TableConstructor{}
+
+class Function{
+    parameters: EString
+    varArgs: EBoolean
+}
+
+class Functioncall_Arguments{}
+
+class Field{}
+
+class Field_AddEntryToTable_Brackets{}
+
+class Field_AddEntryToTable{
+    key: EString
+}
+
+class Field_AppendEntryToTable{}
+
+class LastStatement_ReturnWithValue{}
+
+class Statement_Assignment{}
+
+class Statement_CallMemberFunction{
+    memberFunctionName: EString
+}
+
+class Statement_CallFunction{}
+
+class Expression_Or{}
+
+class Expression_And{}
+
+class Expression_Larger{}
+
+class Expression_Larger_Equal{}
+
+class Expression_Smaller{}
+
+class Expression_Smaller_Equal{}
+
+class Expression_Equal{}
+
+class Expression_Not_Equal{}
+
+class Expression_Concatenation{}
+
+class Expression_Plus{}
+
+class Expression_Minus{}
+
+class Expression_Multiplication{}
+
+class Expression_Division{}
+
+class Expression_Modulo{}
+
+class Expression_Negate{}
+
+class Expression_Length{}
+
+class Expression_Invert{}
+
+class Expression_Exponentiation{}
+
+class Expression_CallMemberFunction{
+    memberFunctionName: EString
+}
+
+class Expression_CallFunction{}
+
+class Expression_AccessArray{}
+
+class Expression_AccessMember{
+    memberName: EString
+}
+
+class Expression_VariableName{
+    variable: EString
+}
+
+' associations '
+Block --> "statements *" Statement
+
+Block --> "returnValue 0..1" LastStatement
+
+Statement_Block --> "block 0..1" Block
+
+Statement_While --> "expression 0..1" Expression
+
+Statement_While --> "block 0..1" Block
+
+Statement_Repeat --> "block 0..1" Block
+
+Statement_Repeat --> "expression 0..1" Expression
+
+Statement_If_Then_Else --> "ifExpression 0..1" Expression
+
+Statement_If_Then_Else --> "ifBlock 0..1" Block
+
+Statement_If_Then_Else --> "elseIf *" Statement_If_Then_Else_ElseIfPart
+
+Statement_If_Then_Else --> "elseBlock 0..1" Block
+
+Statement_If_Then_Else_ElseIfPart --> "elseifExpression 0..1" Expression
+
+Statement_If_Then_Else_ElseIfPart --> "elseifBlock 0..1" Block
+
+Statement_For_Numeric --> "startExpr 0..1" Expression
+
+Statement_For_Numeric --> "untilExpr 0..1" Expression
+
+Statement_For_Numeric --> "stepExpr 0..1" Expression
+
+Statement_For_Numeric --> "block 0..1" Block
+
+Statement_For_Generic --> "expressions *" Expression
+
+Statement_For_Generic --> "block 0..1" Block
+
+Statement_GlobalFunction_Declaration --> "function 0..1" Function
+
+Statement_LocalFunction_Declaration --> "function 0..1" Function
+
+Statement_Local_Variable_Declaration --> "initialValue *" Expression
+
+Expression_Function --> "function 0..1" Function
+
+Expression_TableConstructor --> "fields *" Field
+
+Function --> "body 0..1" Block
+
+Functioncall_Arguments --> "arguments *" Expression
+
+Field --> "value 0..1" Expression
+
+Field_AddEntryToTable_Brackets --> "indexExpression 0..1" Expression
+
+LastStatement_ReturnWithValue --> "returnValues *" Expression
+
+Statement_Assignment --> "variable *" Expression
+
+Statement_Assignment --> "values *" Expression
+
+Statement_CallMemberFunction --> "object 0..1" Expression
+
+Statement_CallMemberFunction --> "arguments 0..1" Functioncall_Arguments
+
+Statement_CallFunction --> "object 0..1" Expression
+
+Statement_CallFunction --> "arguments 0..1" Functioncall_Arguments
+
+Expression_Or --> "left 0..1" Expression
+
+Expression_Or --> "right 0..1" Expression
+
+Expression_And --> "left 0..1" Expression
+
+Expression_And --> "right 0..1" Expression
+
+Expression_Larger --> "left 0..1" Expression
+
+Expression_Larger --> "right 0..1" Expression
+
+Expression_Larger_Equal --> "left 0..1" Expression
+
+Expression_Larger_Equal --> "right 0..1" Expression
+
+Expression_Smaller --> "left 0..1" Expression
+
+Expression_Smaller --> "right 0..1" Expression
+
+Expression_Smaller_Equal --> "left 0..1" Expression
+
+Expression_Smaller_Equal --> "right 0..1" Expression
+
+Expression_Equal --> "left 0..1" Expression
+
+Expression_Equal --> "right 0..1" Expression
+
+Expression_Not_Equal --> "left 0..1" Expression
+
+Expression_Not_Equal --> "right 0..1" Expression
+
+Expression_Concatenation --> "left 0..1" Expression
+
+Expression_Concatenation --> "right 0..1" Expression
+
+Expression_Plus --> "left 0..1" Expression
+
+Expression_Plus --> "right 0..1" Expression
+
+Expression_Minus --> "left 0..1" Expression
+
+Expression_Minus --> "right 0..1" Expression
+
+Expression_Multiplication --> "left 0..1" Expression
+
+Expression_Multiplication --> "right 0..1" Expression
+
+Expression_Division --> "left 0..1" Expression
+
+Expression_Division --> "right 0..1" Expression
+
+Expression_Modulo --> "left 0..1" Expression
+
+Expression_Modulo --> "right 0..1" Expression
+
+Expression_Negate --> "exp 0..1" Expression
+
+Expression_Length --> "exp 0..1" Expression
+
+Expression_Invert --> "exp 0..1" Expression
+
+Expression_Exponentiation --> "left 0..1" Expression
+
+Expression_Exponentiation --> "right 0..1" Expression
+
+Expression_CallMemberFunction --> "object 0..1" Expression
+
+Expression_CallMemberFunction --> "arguments 0..1" Functioncall_Arguments
+
+Expression_CallFunction --> "object 0..1" Expression
+
+Expression_CallFunction --> "arguments 0..1" Functioncall_Arguments
+
+Expression_AccessArray --> "array 0..1" Expression
+
+Expression_AccessArray --> "index 0..1" Expression
+
+Expression_AccessMember --> "object 0..1" Expression
+
+Block --|> Chunk
+
+LastStatement_Return --|> LastStatement
+
+LastStatement_Break --|> LastStatement
+
+Statement_Block --|> Statement
+
+Statement_While --|> Statement
+
+Statement_Repeat --|> Statement
+
+Statement_If_Then_Else --|> Statement
+
+Statement_For_Numeric --|> Statement
+
+Statement_For_Generic --|> Statement
+
+Statement_GlobalFunction_Declaration --|> Statement
+
+Statement_LocalFunction_Declaration --|> Statement
+
+Statement_Local_Variable_Declaration --|> Statement
+
+Statement_FunctioncallOrAssignment --|> Statement
+
+Expression --|> Statement_FunctioncallOrAssignment
+
+Expression_Nil --|> Expression
+
+Expression_True --|> Expression
+
+Expression_False --|> Expression
+
+Expression_Number --|> Expression
+
+Expression_VarArgs --|> Expression
+
+Expression_String --|> Expression
+
+Expression_Function --|> Expression
+
+Expression_TableConstructor --|> Expression
+
+Field_AddEntryToTable_Brackets --|> Field
+
+Field_AddEntryToTable --|> Field
+
+Field_AppendEntryToTable --|> Field
+
+LastStatement_ReturnWithValue --|> LastStatement_Return
+
+Statement_Assignment --|> Statement_FunctioncallOrAssignment
+
+Statement_CallMemberFunction --|> Statement_FunctioncallOrAssignment
+
+Statement_CallFunction --|> Statement_FunctioncallOrAssignment
+
+Expression_Or --|> Expression
+
+Expression_And --|> Expression
+
+Expression_Larger --|> Expression
+
+Expression_Larger_Equal --|> Expression
+
+Expression_Smaller --|> Expression
+
+Expression_Smaller_Equal --|> Expression
+
+Expression_Equal --|> Expression
+
+Expression_Not_Equal --|> Expression
+
+Expression_Concatenation --|> Expression
+
+Expression_Plus --|> Expression
+
+Expression_Minus --|> Expression
+
+Expression_Multiplication --|> Expression
+
+Expression_Division --|> Expression
+
+Expression_Modulo --|> Expression
+
+Expression_Negate --|> Expression
+
+Expression_Length --|> Expression
+
+Expression_Invert --|> Expression
+
+Expression_Exponentiation --|> Expression
+
+Expression_CallMemberFunction --|> Expression
+
+Expression_CallFunction --|> Expression
+
+Expression_AccessArray --|> Expression
+
+Expression_AccessMember --|> Expression
+
+Expression_VariableName --|> Expression
+
+@enduml

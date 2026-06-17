@@ -1,0 +1,2316 @@
+@startuml aadl2
+
+' classes '
+enum FlowKind{
+    source
+    path
+    sink
+}
+
+enum DirectionType{
+    in
+    out
+    inOut
+}
+
+enum AccessType{
+    provides
+    requires
+}
+
+enum AccessCategory{
+    bus
+    data
+    subprogram
+    subprogramGroup
+}
+
+enum PortCategory{
+    data
+    event
+    eventData
+}
+
+enum ComponentCategory{
+    abstract
+    bus
+    data
+    device
+    memory
+    process
+    processor
+    subprogram
+    subprogramGroup
+    system
+    thread
+    threadGroup
+    virtualBus
+    virtualProcessor
+}
+
+enum OperationKind{
+    and
+    or
+    not
+    plus
+    minus
+}
+
+abstract class Element{
+    not_own_self(diagnostics: EDiagnosticChain, context: String): EBoolean
+    has_owner(diagnostics: EDiagnosticChain, context: String): EBoolean
+    getOwner(): Element
+    allOwnedElements(): Element
+    mustBeOwned(): Boolean
+}
+
+class Comment{
+    body: String
+}
+
+abstract class Type{
+    conformsTo(other: Type): Boolean
+}
+
+abstract class NamedElement{
+    name: String
+    qualifiedName: String
+    has_no_qualified_name(diagnostics: EDiagnosticChain, context: String): EBoolean
+    has_qualified_name(diagnostics: EDiagnosticChain, context: String): EBoolean
+    getNamespace(): Namespace
+    allNamespaces(): Namespace
+    isDistinguishableFrom(n: NamedElement, ns: Namespace): Boolean
+    separator(): String
+    qualifiedName(): String
+    getPropertyValues(propertySetName: String, propertyName: String): PropertyExpression
+}
+
+class PropertyAssociation{
+    append: Boolean
+    constant: Boolean
+}
+
+class Property{
+    inherit: Boolean
+    emptyListDefault: Boolean
+}
+
+class BasicProperty{}
+
+abstract class TypedElement{}
+
+abstract class PropertyType{}
+
+abstract class AbstractNamedValue{}
+
+abstract class ArraySizeProperty{}
+
+abstract class PropertyExpression{}
+
+class MetaclassReference{
+    annexName: String
+    metaclassName: String
+}
+
+abstract class PropertyOwner{}
+
+abstract class Classifier{
+    noPrototypes: Boolean
+    noAnnexes: Boolean
+    noProperties: Boolean
+    no_cycles_in_generalization(diagnostics: EDiagnosticChain, context: String): EBoolean
+    specialize_type(diagnostics: EDiagnosticChain, context: String): EBoolean
+    allFeatures(): ClassifierFeature
+    inheritedMember(): NamedElement
+    parents(): Classifier
+    allParents(): Classifier
+    inheritableMembers(c: Classifier): NamedElement
+    hasVisibilityOf(n: NamedElement): Boolean
+    inherit(inhs: NamedElement): NamedElement
+    maySpecializeType(c: Classifier): Boolean
+}
+
+abstract class Namespace{
+    members_distinguishable(diagnostics: EDiagnosticChain, context: String): EBoolean
+    getNamesOfMember(element: NamedElement): String
+    membersAreDistinguishable(): Boolean
+}
+
+abstract class ClassifierFeature{}
+
+abstract class Generalization{}
+
+abstract class DirectedRelationship{}
+
+abstract class Relationship{}
+
+abstract class AnnexSubclause{}
+
+class ModalElement{
+    getAllInModes(): Mode
+}
+
+class Mode{
+    initial: Boolean
+    derived: Boolean
+}
+
+abstract class ModeFeature{}
+
+abstract class Prototype{
+    categoryConstraint(diagnostics: EDiagnosticChain, context: String): EBoolean
+}
+
+abstract class StructuralFeature{}
+
+abstract class RefinableElement{}
+
+abstract class CalledSubprogram{}
+
+abstract class PrototypeBinding{}
+
+class ContainedNamedElement{}
+
+class ContainmentPathElement{
+    annexName: String
+}
+
+class ArrayRange{
+    lowerBound: Integer
+    upperBound: Integer
+}
+
+class ModalPropertyValue{}
+
+abstract class BehavioralFeature{}
+
+class ArrayDimension{}
+
+class ArraySize{
+    size: Integer
+}
+
+abstract class ArrayableElement{}
+
+class ComponentImplementationReference{}
+
+abstract class ComponentImplementation{
+    noSubcomponents: Boolean
+    noConnections: Boolean
+    noCalls: Boolean
+    getAllSubcomponents(): Subcomponent
+}
+
+abstract class ComponentClassifier{
+    derivedModes: Boolean
+    noFlows: Boolean
+    noModes: Boolean
+}
+
+abstract class SubcomponentType{}
+
+abstract class FeatureClassifier{}
+
+class ModeTransition{}
+
+class ModeTransitionTrigger{}
+
+abstract class Context{}
+
+abstract class TriggerPort{}
+
+abstract class ComponentType{
+    noFeatures: Boolean
+}
+
+abstract class Feature{}
+
+abstract class FeatureConnectionEnd{}
+
+abstract class ConnectionEnd{}
+
+abstract class ComponentPrototype{
+    array: Boolean
+}
+
+class FlowSpecification{
+    kind: FlowKind
+}
+
+abstract class FlowFeature{}
+
+abstract class Flow{}
+
+abstract class ModalPath{
+    getInModes(): Mode
+    getInModeTransitions(): ModeTransition
+    getAllInModeTransitions(): ModeTransition
+}
+
+abstract class FlowElement{}
+
+abstract class EndToEndFlowElement{}
+
+class FlowEnd{}
+
+class TypeExtension{}
+
+class FeatureGroup{
+    inverse: Boolean
+}
+
+abstract class CallContext{}
+
+abstract class DirectedFeature{
+    direction: DirectionType
+}
+
+abstract class FeatureGroupConnectionEnd{}
+
+abstract class FeatureType{}
+
+class FeatureGroupType{}
+
+class GroupExtension{}
+
+class BusAccess{}
+
+abstract class Access{
+    kind: AccessType
+    category: AccessCategory
+}
+
+abstract class AccessConnectionEnd{}
+
+abstract class Bus{}
+
+abstract class BusSubcomponentType{}
+
+class DataAccess{}
+
+abstract class ParameterConnectionEnd{}
+
+abstract class PortConnectionEnd{}
+
+abstract class Data{}
+
+abstract class DataSubcomponentType{}
+
+class DataPort{}
+
+abstract class Port{
+    category: PortCategory
+}
+
+class EventDataPort{}
+
+class EventPort{}
+
+class Parameter{}
+
+class SubprogramAccess{}
+
+abstract class Subprogram{}
+
+abstract class SubprogramSubcomponentType{}
+
+class SubprogramGroupAccess{}
+
+abstract class SubprogramGroup{}
+
+abstract class SubprogramGroupSubcomponentType{}
+
+class AbstractFeature{}
+
+class FeaturePrototype{
+    direction: DirectionType
+}
+
+class FeatureGroupPrototype{}
+
+abstract class Subcomponent{
+    allModes: Boolean
+}
+
+class ModeBinding{}
+
+class FlowImplementation{
+    kind: FlowKind
+}
+
+class FlowSegment{}
+
+abstract class Connection{
+    bidirectional: Boolean
+}
+
+class ConnectedElement{}
+
+class ImplementationExtension{}
+
+class Realization{}
+
+class EndToEndFlow{}
+
+class EndToEndFlowSegment{}
+
+class AbstractSubcomponent{}
+
+abstract class Abstract{}
+
+abstract class AbstractSubcomponentType{}
+
+class AccessConnection{
+    accessCategory: AccessCategory
+}
+
+class ParameterConnection{}
+
+class PortConnection{}
+
+class FeatureConnection{}
+
+class FeatureGroupConnection{}
+
+abstract class ProcessorFeature{}
+
+abstract class InternalFeature{
+    direction: DirectionType
+}
+
+class EventSource{}
+
+class EventDataSource{}
+
+class PortProxy{
+    direction: DirectionType
+}
+
+class SubprogramProxy{}
+
+abstract class AnnexLibrary{}
+
+class DefaultAnnexLibrary{
+    sourceText: String
+}
+
+class DefaultAnnexSubclause{
+    sourceText: String
+}
+
+class PublicPackageSection{}
+
+abstract class PackageSection{
+    noAnnexes: Boolean
+    noProperties: Boolean
+}
+
+class PackageRename{
+    renameAll: Boolean
+}
+
+class AadlPackage{}
+
+abstract class ModelUnit{}
+
+class PrivatePackageSection{}
+
+class ComponentTypeRename{
+    category: ComponentCategory
+}
+
+class FeatureGroupTypeRename{}
+
+class ComponentPrototypeBinding{}
+
+class ComponentPrototypeActual{
+    category: ComponentCategory
+}
+
+class FeatureGroupPrototypeBinding{}
+
+class FeatureGroupPrototypeActual{}
+
+abstract class FeaturePrototypeActual{}
+
+class FeaturePrototypeBinding{}
+
+class AccessSpecification{
+    kind: AccessType
+    category: AccessCategory
+}
+
+class PortSpecification{
+    direction: DirectionType
+    category: PortCategory
+}
+
+class FeaturePrototypeReference{
+    direction: DirectionType
+}
+
+class SubprogramCallSequence{}
+
+class SubprogramCall{}
+
+abstract class BehavioredImplementation{
+    subprogramCalls(): SubprogramCall
+}
+
+class AbstractType{}
+
+abstract class AbstractClassifier{}
+
+abstract class VirtualProcessorSubcomponentType{}
+
+abstract class VirtualProcessor{}
+
+abstract class VirtualBusSubcomponentType{}
+
+abstract class VirtualBus{}
+
+abstract class ThreadGroupSubcomponentType{}
+
+abstract class ThreadGroup{}
+
+abstract class ThreadSubcomponentType{}
+
+abstract class Thread{}
+
+abstract class SystemSubcomponentType{}
+
+abstract class System{}
+
+abstract class ProcessSubcomponentType{}
+
+abstract class Process{}
+
+abstract class MemorySubcomponentType{}
+
+abstract class Memory{}
+
+abstract class DeviceSubcomponentType{}
+
+abstract class Device{}
+
+abstract class ProcessorSubcomponentType{}
+
+abstract class Processor{}
+
+class AbstractImplementation{}
+
+class BusSubcomponent{}
+
+class DataSubcomponent{}
+
+class DeviceSubcomponent{}
+
+class MemorySubcomponent{}
+
+class ProcessSubcomponent{}
+
+class ProcessorSubcomponent{}
+
+class SystemSubcomponent{}
+
+class SubprogramSubcomponent{}
+
+class SubprogramGroupSubcomponent{}
+
+class ThreadSubcomponent{}
+
+class ThreadGroupSubcomponent{}
+
+class VirtualBusSubcomponent{}
+
+class VirtualProcessorSubcomponent{}
+
+class AbstractPrototype{}
+
+abstract class BusClassifier{}
+
+class BusType{}
+
+class BusImplementation{}
+
+class BusPrototype{}
+
+abstract class DataClassifier{}
+
+class DataType{}
+
+class DataImplementation{}
+
+class DataPrototype{}
+
+abstract class DeviceClassifier{}
+
+class DeviceType{}
+
+class DeviceImplementation{}
+
+class DevicePrototype{}
+
+abstract class MemoryClassifier{}
+
+class MemoryType{}
+
+class MemoryImplementation{}
+
+class MemoryPrototype{}
+
+abstract class SubprogramClassifier{}
+
+class SubprogramType{}
+
+class SubprogramImplementation{}
+
+class SubprogramPrototype{}
+
+abstract class SubprogramGroupClassifier{}
+
+class SubprogramGroupType{}
+
+class SubprogramGroupImplementation{}
+
+class SubprogramGroupPrototype{}
+
+abstract class SystemClassifier{}
+
+class SystemType{}
+
+class SystemImplementation{}
+
+class SystemPrototype{}
+
+abstract class ProcessorClassifier{}
+
+class ProcessorType{}
+
+class ProcessorImplementation{}
+
+class ProcessorPrototype{}
+
+abstract class ProcessClassifier{}
+
+class ProcessType{}
+
+class ProcessImplementation{}
+
+class ProcessPrototype{}
+
+abstract class ThreadClassifier{}
+
+class ThreadType{}
+
+class ThreadImplementation{}
+
+class ThreadPrototype{}
+
+abstract class ThreadGroupClassifier{}
+
+class ThreadGroupType{}
+
+class ThreadGroupImplementation{}
+
+class ThreadGroupPrototype{}
+
+abstract class VirtualBusClassifier{}
+
+class VirtualBusType{}
+
+class VirtualBusImplementation{}
+
+class VirtualBusPrototype{}
+
+abstract class VirtualProcessorClassifier{}
+
+class VirtualProcessorType{}
+
+class VirtualProcessorImplementation{}
+
+class VirtualProcessorPrototype{}
+
+class BasicPropertyAssociation{}
+
+class PropertyConstant{}
+
+class StringLiteral{
+    value: String
+}
+
+abstract class PropertyValue{}
+
+abstract class NumberValue{
+    getScaledValue(target: UnitLiteral): Real
+    getScaledValue(): Real
+    getScaledValue(target: String): Real
+}
+
+class UnitLiteral{
+    getAbsoluteFactor(target: UnitLiteral): Real
+}
+
+class EnumerationLiteral{}
+
+class ClassifierValue{}
+
+class ReferenceValue{}
+
+class BooleanLiteral{
+    value: Boolean
+}
+
+class RangeValue{}
+
+class IntegerLiteral{
+    base: Integer
+    value: Integer
+}
+
+class RealLiteral{
+    value: Real
+}
+
+class Operation{
+    op: OperationKind
+}
+
+class RecordValue{}
+
+class ComputedValue{
+    function: String
+}
+
+class ListValue{}
+
+class NamedValue{}
+
+class PropertySet{}
+
+class GlobalNamespace{}
+
+abstract class NonListType{}
+
+class AadlBoolean{}
+
+class AadlString{}
+
+class AadlInteger{}
+
+abstract class NumberType{}
+
+class UnitsType{}
+
+class EnumerationType{}
+
+class NumericRange{}
+
+class AadlReal{}
+
+class ClassifierType{}
+
+class RangeType{}
+
+class RecordType{}
+
+class RecordField{}
+
+class ReferenceType{}
+
+class ListType{}
+
+' associations '
+Element --> "ownedElement *" Element
+
+Element --> "ownedComment *" Comment
+
+NamedElement --> "ownedPropertyAssociation *" PropertyAssociation
+
+PropertyAssociation --> "property 1" Property
+
+PropertyAssociation --> "appliesTo *" ContainedNamedElement
+
+PropertyAssociation --> "inBinding *" Classifier
+
+PropertyAssociation --> "ownedValue 1..*" ModalPropertyValue
+
+Property --> "defaultValue 0..1" PropertyExpression
+
+Property --> "appliesToMetaclass *" MetaclassReference
+
+Property --> "appliesToClassifier *" Classifier
+
+Property --> "appliesTo *" PropertyOwner
+
+BasicProperty --> "propertyType 1" PropertyType
+
+BasicProperty --> "ownedPropertyType 0..1" PropertyType
+
+TypedElement --> "type 0..1" Type
+
+Classifier "classifierFeature *" -- "featuringClassifier *" ClassifierFeature
+
+Classifier --> "inheritedMember *" NamedElement
+
+Classifier "generalization *" -- "specific 1" Generalization
+
+Classifier --> "general *" Classifier
+
+Classifier --> "ownedAnnexSubclause *" AnnexSubclause
+
+Classifier --> "ownedPrototype *" Prototype
+
+Classifier --> "ownedPrototypeBinding *" PrototypeBinding
+
+Namespace --> "ownedMember *" NamedElement
+
+Namespace --> "member *" NamedElement
+
+Generalization --> "general 1" Classifier
+
+DirectedRelationship --> "source 1..*" Element
+
+DirectedRelationship --> "target 1..*" Element
+
+Relationship --> "relatedElement 1..*" Element
+
+ModalElement --> "inMode *" Mode
+
+Prototype --> "refined 0..1" Prototype
+
+RefinableElement --> "refinementContext 0..1" Classifier
+
+RefinableElement --> "refinedElement 0..1" RefinableElement
+
+PrototypeBinding --> "formal 1" Prototype
+
+ContainedNamedElement --> "containmentPathElement 1..*" ContainmentPathElement
+
+ContainmentPathElement --> "arrayRange *" ArrayRange
+
+ContainmentPathElement --> "namedElement 1" NamedElement
+
+ModalPropertyValue --> "ownedValue 1" PropertyExpression
+
+ArrayDimension --> "size 0..1" ArraySize
+
+ArraySize --> "sizeProperty 0..1" ArraySizeProperty
+
+ArrayableElement --> "arrayDimension *" ArrayDimension
+
+ComponentImplementationReference --> "implementation 1" ComponentImplementation
+
+ComponentImplementationReference --> "ownedPrototypeBinding *" PrototypeBinding
+
+ComponentImplementation --> "type 1" ComponentType
+
+ComponentImplementation --> "ownedSubcomponent *" Subcomponent
+
+ComponentImplementation --> "extended 0..1" ComponentImplementation
+
+ComponentImplementation --> "ownedFlowImplementation *" FlowImplementation
+
+ComponentImplementation --> "ownedConnection *" Connection
+
+ComponentImplementation --> "ownedExtension 0..1" ImplementationExtension
+
+ComponentImplementation --> "ownedRealization 1" Realization
+
+ComponentImplementation --> "ownedEndToEndFlow *" EndToEndFlow
+
+ComponentImplementation --> "ownedAbstractSubcomponent *" AbstractSubcomponent
+
+ComponentImplementation --> "ownedAccessConnection *" AccessConnection
+
+ComponentImplementation --> "ownedParameterConnection *" ParameterConnection
+
+ComponentImplementation --> "ownedPortConnection *" PortConnection
+
+ComponentImplementation --> "ownedFeatureConnection *" FeatureConnection
+
+ComponentImplementation --> "ownedFeatureGroupConnection *" FeatureGroupConnection
+
+ComponentImplementation --> "ownedProcessorFeature *" ProcessorFeature
+
+ComponentImplementation --> "ownedInternalFeature *" InternalFeature
+
+ComponentImplementation --> "ownedEventSource *" EventSource
+
+ComponentImplementation --> "ownedEventDataSource *" EventDataSource
+
+ComponentImplementation --> "ownedPortProxy *" PortProxy
+
+ComponentImplementation --> "ownedSubprogramProxy *" SubprogramProxy
+
+ComponentClassifier --> "ownedMode *" Mode
+
+ComponentClassifier --> "ownedModeTransition *" ModeTransition
+
+ModeTransition --> "source 1" Mode
+
+ModeTransition --> "destination 1" Mode
+
+ModeTransition --> "ownedTrigger 1..*" ModeTransitionTrigger
+
+ModeTransitionTrigger --> "context 0..1" Context
+
+ModeTransitionTrigger --> "triggerPort 1" TriggerPort
+
+ComponentType --> "ownedFeature *" Feature
+
+ComponentType --> "extended 0..1" ComponentType
+
+ComponentType --> "ownedFlowSpecification *" FlowSpecification
+
+ComponentType --> "ownedExtension 0..1" TypeExtension
+
+ComponentType --> "ownedFeatureGroup *" FeatureGroup
+
+ComponentType --> "ownedAbstractFeature *" AbstractFeature
+
+Feature --> "prototype 0..1" ComponentPrototype
+
+Feature --> "featureClassifier 0..1" FeatureClassifier
+
+Feature --> "refined 0..1" Feature
+
+Feature --> "classifier 0..1" Classifier
+
+ComponentPrototype --> "constrainingClassifier 0..1" ComponentClassifier
+
+FlowSpecification --> "refined 0..1" FlowSpecification
+
+FlowSpecification --> "outEnd 0..1" FlowEnd
+
+FlowSpecification --> "InEnd 0..1" FlowEnd
+
+ModalPath --> "inModeOrTransition *" ModeFeature
+
+FlowEnd --> "context 0..1" Context
+
+FlowEnd --> "feature 1" Feature
+
+TypeExtension --> "extended 1" ComponentType
+
+FeatureGroup --> "featureType 0..1" FeatureType
+
+FeatureGroup --> "featureGroupType 0..1" FeatureGroupType
+
+FeatureGroup --> "featureGroupPrototype 0..1" FeatureGroupPrototype
+
+FeatureGroupType --> "ownedFeature *" Feature
+
+FeatureGroupType --> "extended 0..1" FeatureGroupType
+
+FeatureGroupType --> "inverse 0..1" FeatureGroupType
+
+FeatureGroupType --> "ownedExtension 0..1" GroupExtension
+
+FeatureGroupType --> "ownedBusAccess *" BusAccess
+
+FeatureGroupType --> "ownedDataAccess *" DataAccess
+
+FeatureGroupType --> "ownedDataPort *" DataPort
+
+FeatureGroupType --> "ownedEventDataPort *" EventDataPort
+
+FeatureGroupType --> "ownedEventPort *" EventPort
+
+FeatureGroupType --> "ownedFeatureGroup *" FeatureGroup
+
+FeatureGroupType --> "ownedParameter *" Parameter
+
+FeatureGroupType --> "ownedSubprogramAccess *" SubprogramAccess
+
+FeatureGroupType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+FeatureGroupType --> "ownedAbstractFeature *" AbstractFeature
+
+GroupExtension --> "extended 1" FeatureGroupType
+
+BusAccess --> "busFeatureClassifier 0..1" BusSubcomponentType
+
+DataAccess --> "dataFeatureClassifier 0..1" DataSubcomponentType
+
+DataPort --> "dataFeatureClassifier 0..1" DataSubcomponentType
+
+EventDataPort --> "dataFeatureClassifier 0..1" DataSubcomponentType
+
+Parameter --> "dataFeatureClassifier 0..1" DataSubcomponentType
+
+SubprogramAccess --> "subprogramFeatureClassifier 0..1" SubprogramSubcomponentType
+
+SubprogramGroupAccess --> "subprogramGroupFeatureClassifier 0..1" SubprogramGroupSubcomponentType
+
+AbstractFeature --> "featurePrototype 0..1" FeaturePrototype
+
+FeaturePrototype --> "constrainingClassifier 0..1" ComponentClassifier
+
+FeatureGroupPrototype --> "constrainingFeatureGroupType 0..1" FeatureGroupType
+
+Subcomponent --> "subcomponentType 0..1" SubcomponentType
+
+Subcomponent --> "ownedPrototypeBinding *" PrototypeBinding
+
+Subcomponent --> "prototype 0..1" ComponentPrototype
+
+Subcomponent --> "ownedModeBinding *" ModeBinding
+
+Subcomponent --> "implementationReference *" ComponentImplementationReference
+
+Subcomponent --> "refined 0..1" Subcomponent
+
+Subcomponent --> "classifier 0..1" ComponentClassifier
+
+ModeBinding --> "parentMode 1" Mode
+
+ModeBinding --> "derivedMode 0..1" Mode
+
+FlowImplementation --> "specification 1" FlowSpecification
+
+FlowImplementation --> "ownedFlowSegment *" FlowSegment
+
+FlowSegment --> "flowElement 1" FlowElement
+
+FlowSegment --> "context 0..1" Context
+
+Connection --> "destination 0..1" ConnectedElement
+
+Connection --> "source 0..1" ConnectedElement
+
+Connection --> "refined 0..1" Connection
+
+ConnectedElement --> "context 0..1" Context
+
+ConnectedElement --> "connectionEnd 1" ConnectionEnd
+
+ImplementationExtension --> "extended 1" ComponentImplementation
+
+Realization --> "implemented 1" ComponentType
+
+EndToEndFlow --> "refined 0..1" EndToEndFlow
+
+EndToEndFlow --> "ownedEndToEndFlowSegment 1..*" EndToEndFlowSegment
+
+EndToEndFlowSegment --> "flowElement 1" EndToEndFlowElement
+
+EndToEndFlowSegment --> "context 0..1" Context
+
+AbstractSubcomponent --> "abstractSubcomponentType 0..1" AbstractSubcomponentType
+
+DefaultAnnexLibrary --> "parsedAnnexLibrary 0..1" AnnexLibrary
+
+DefaultAnnexSubclause --> "parsedAnnexSubclause 0..1" AnnexSubclause
+
+PublicPackageSection "privateSection 0..1" -- "publicSection 0..1" PrivatePackageSection
+
+PackageSection --> "ownedPackageRename *" PackageRename
+
+PackageSection --> "ownedComponentTypeRename *" ComponentTypeRename
+
+PackageSection --> "ownedClassifier *" Classifier
+
+PackageSection --> "ownedFeatureGroupTypeRename *" FeatureGroupTypeRename
+
+PackageSection --> "ownedAnnexLibrary *" AnnexLibrary
+
+PackageSection --> "importedUnit *" ModelUnit
+
+PackageRename --> "renamedPackage 1" AadlPackage
+
+AadlPackage --> "ownedPublicSection 0..1" PublicPackageSection
+
+AadlPackage --> "ownedPrivateSection 0..1" PrivatePackageSection
+
+AadlPackage --> "publicSection 0..1" PublicPackageSection
+
+AadlPackage --> "privateSection 0..1" PrivatePackageSection
+
+ComponentTypeRename --> "renamedComponentType 1" ComponentType
+
+FeatureGroupTypeRename --> "renamedFeatureGroupType 1" FeatureGroupType
+
+ComponentPrototypeBinding --> "actual 1..*" ComponentPrototypeActual
+
+ComponentPrototypeActual --> "binding *" PrototypeBinding
+
+ComponentPrototypeActual --> "subcomponentType 1" SubcomponentType
+
+FeatureGroupPrototypeBinding --> "actual 1" FeatureGroupPrototypeActual
+
+FeatureGroupPrototypeActual --> "binding *" PrototypeBinding
+
+FeatureGroupPrototypeActual --> "featureType 1" FeatureType
+
+FeaturePrototypeBinding --> "actual 1" FeaturePrototypeActual
+
+AccessSpecification --> "classifier 0..1" ComponentClassifier
+
+AccessSpecification --> "componentPrototype 0..1" ComponentPrototype
+
+PortSpecification --> "classifier 0..1" ComponentClassifier
+
+PortSpecification --> "componentPrototype 0..1" ComponentPrototype
+
+FeaturePrototypeReference --> "prototype 1" FeaturePrototype
+
+SubprogramCallSequence --> "ownedSubprogramCall *" SubprogramCall
+
+SubprogramCall --> "calledSubprogram 0..1" CalledSubprogram
+
+SubprogramCall --> "context 0..1" CallContext
+
+BehavioredImplementation --> "subprogramCall *" SubprogramCall
+
+BehavioredImplementation --> "ownedSubprogramCallSequence *" SubprogramCallSequence
+
+AbstractType --> "ownedBusAccess *" BusAccess
+
+AbstractType --> "ownedDataAccess *" DataAccess
+
+AbstractType --> "ownedSubprogramAccess *" SubprogramAccess
+
+AbstractType --> "ownedDataPort *" DataPort
+
+AbstractType --> "ownedEventPort *" EventPort
+
+AbstractType --> "ownedEventDataPort *" EventDataPort
+
+AbstractType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+AbstractImplementation --> "ownedBusSubcomponent *" BusSubcomponent
+
+AbstractImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+AbstractImplementation --> "ownedDeviceSubcomponent *" DeviceSubcomponent
+
+AbstractImplementation --> "ownedMemorySubcomponent *" MemorySubcomponent
+
+AbstractImplementation --> "ownedProcessSubcomponent *" ProcessSubcomponent
+
+AbstractImplementation --> "ownedProcessorSubcomponent *" ProcessorSubcomponent
+
+AbstractImplementation --> "ownedSystemSubcomponent *" SystemSubcomponent
+
+AbstractImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+AbstractImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+AbstractImplementation --> "ownedThreadSubcomponent *" ThreadSubcomponent
+
+AbstractImplementation --> "ownedThreadGroupSubcomponent *" ThreadGroupSubcomponent
+
+AbstractImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+AbstractImplementation --> "ownedVirtualProcessorSubcomponent *" VirtualProcessorSubcomponent
+
+BusSubcomponent --> "busSubcomponentType 0..1" BusSubcomponentType
+
+DataSubcomponent --> "dataSubcomponentType 0..1" DataSubcomponentType
+
+DeviceSubcomponent --> "deviceSubcomponentType 0..1" DeviceSubcomponentType
+
+MemorySubcomponent --> "memorySubcomponentType 0..1" MemorySubcomponentType
+
+ProcessSubcomponent --> "processSubcomponentType 0..1" ProcessSubcomponentType
+
+ProcessorSubcomponent --> "processorSubcomponentType 0..1" ProcessorSubcomponentType
+
+SystemSubcomponent --> "systemSubcomponentType 0..1" SystemSubcomponentType
+
+SubprogramSubcomponent --> "subprogramSubcomponentType 0..1" SubprogramSubcomponentType
+
+SubprogramGroupSubcomponent --> "subprogramGroupSubcomponentType 0..1" SubprogramGroupSubcomponentType
+
+ThreadSubcomponent --> "threadSubcomponentType 0..1" ThreadSubcomponentType
+
+ThreadGroupSubcomponent --> "threadGroupSubcomponentType 0..1" ThreadGroupSubcomponentType
+
+VirtualBusSubcomponent --> "virtualBusSubcomponentType 0..1" VirtualBusSubcomponentType
+
+VirtualProcessorSubcomponent --> "virtualProcessorSubcomponentType 0..1" VirtualProcessorSubcomponentType
+
+BusType --> "ownedBusAccess *" BusAccess
+
+BusType --> "ownedDataPort *" DataPort
+
+BusType --> "ownedEventDataPort *" EventDataPort
+
+BusType --> "ownedEventPort *" EventPort
+
+BusImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+DataType --> "ownedSubprogramAccess *" SubprogramAccess
+
+DataType --> "ownedDataAccess *" DataAccess
+
+DataType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+DataImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+DataImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+DeviceType --> "ownedDataPort *" DataPort
+
+DeviceType --> "ownedEventDataPort *" EventDataPort
+
+DeviceType --> "ownedEventPort *" EventPort
+
+DeviceType --> "ownedBusAccess *" BusAccess
+
+DeviceType --> "ownedSubprogramAccess *" SubprogramAccess
+
+DeviceType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+DeviceImplementation --> "ownedBusSubcomponent *" BusSubcomponent
+
+DeviceImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+DeviceImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+MemoryType --> "ownedBusAccess *" BusAccess
+
+MemoryType --> "ownedDataPort *" DataPort
+
+MemoryType --> "ownedEventDataPort *" EventDataPort
+
+MemoryType --> "ownedEventPort *" EventPort
+
+MemoryImplementation --> "ownedBusSubcomponent *" BusSubcomponent
+
+MemoryImplementation --> "ownedMemorySubcomponent *" MemorySubcomponent
+
+SubprogramType --> "ownedEventDataPort *" EventDataPort
+
+SubprogramType --> "ownedEventPort *" EventPort
+
+SubprogramType --> "ownedParameter *" Parameter
+
+SubprogramType --> "ownedDataAccess *" DataAccess
+
+SubprogramType --> "ownedSubprogramAccess *" SubprogramAccess
+
+SubprogramType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+SubprogramImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+SubprogramImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+SubprogramGroupType --> "ownedSubprogramAccess *" SubprogramAccess
+
+SubprogramGroupType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+SubprogramGroupImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+SubprogramGroupImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+SubprogramGroupImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+SystemType --> "ownedBusAccess *" BusAccess
+
+SystemType --> "ownedDataAccess *" DataAccess
+
+SystemType --> "ownedDataPort *" DataPort
+
+SystemType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+SystemType --> "ownedSubprogramAccess *" SubprogramAccess
+
+SystemType --> "ownedEventPort *" EventPort
+
+SystemType --> "ownedEventDataPort *" EventDataPort
+
+SystemImplementation --> "ownedBusSubcomponent *" BusSubcomponent
+
+SystemImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+SystemImplementation --> "ownedDeviceSubcomponent *" DeviceSubcomponent
+
+SystemImplementation --> "ownedMemorySubcomponent *" MemorySubcomponent
+
+SystemImplementation --> "ownedProcessSubcomponent *" ProcessSubcomponent
+
+SystemImplementation --> "ownedProcessorSubcomponent *" ProcessorSubcomponent
+
+SystemImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+SystemImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+SystemImplementation --> "ownedSystemSubcomponent *" SystemSubcomponent
+
+SystemImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+SystemImplementation --> "ownedVirtualProcessorSubcomponent *" VirtualProcessorSubcomponent
+
+ProcessorType --> "ownedDataPort *" DataPort
+
+ProcessorType --> "ownedEventDataPort *" EventDataPort
+
+ProcessorType --> "ownedEventPort *" EventPort
+
+ProcessorType --> "ownedBusAccess *" BusAccess
+
+ProcessorType --> "ownedSubprogramAccess *" SubprogramAccess
+
+ProcessorType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+ProcessorImplementation --> "ownedBusSubcomponent *" BusSubcomponent
+
+ProcessorImplementation --> "ownedMemorySubcomponent *" MemorySubcomponent
+
+ProcessorImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+ProcessorImplementation --> "ownedVirtualProcessorSubcomponent *" VirtualProcessorSubcomponent
+
+ProcessType --> "ownedDataPort *" DataPort
+
+ProcessType --> "ownedEventDataPort *" EventDataPort
+
+ProcessType --> "ownedEventPort *" EventPort
+
+ProcessType --> "ownedDataAccess *" DataAccess
+
+ProcessType --> "ownedSubprogramAccess *" SubprogramAccess
+
+ProcessType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+ProcessImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+ProcessImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+ProcessImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+ProcessImplementation --> "ownedThreadSubcomponent *" ThreadSubcomponent
+
+ProcessImplementation --> "ownedThreadGroupSubcomponent *" ThreadGroupSubcomponent
+
+ThreadType --> "ownedDataPort *" DataPort
+
+ThreadType --> "ownedEventDataPort *" EventDataPort
+
+ThreadType --> "ownedEventPort *" EventPort
+
+ThreadType --> "ownedDataAccess *" DataAccess
+
+ThreadType --> "ownedSubprogramAccess *" SubprogramAccess
+
+ThreadType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+ThreadImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+ThreadImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+ThreadImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+ThreadGroupType --> "ownedDataPort *" DataPort
+
+ThreadGroupType --> "ownedEventDataPort *" EventDataPort
+
+ThreadGroupType --> "ownedEventPort *" EventPort
+
+ThreadGroupType --> "ownedDataAccess *" DataAccess
+
+ThreadGroupType --> "ownedSubprogramAccess *" SubprogramAccess
+
+ThreadGroupType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+ThreadGroupImplementation --> "ownedDataSubcomponent *" DataSubcomponent
+
+ThreadGroupImplementation --> "ownedThreadSubcomponent *" ThreadSubcomponent
+
+ThreadGroupImplementation --> "ownedThreadGroupSubcomponent *" ThreadGroupSubcomponent
+
+ThreadGroupImplementation --> "ownedSubprogramSubcomponent *" SubprogramSubcomponent
+
+ThreadGroupImplementation --> "ownedSubprogramGroupSubcomponent *" SubprogramGroupSubcomponent
+
+VirtualBusType --> "ownedDataPort *" DataPort
+
+VirtualBusType --> "ownedEventDataPort *" EventDataPort
+
+VirtualBusType --> "ownedEventPort *" EventPort
+
+VirtualBusImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+VirtualProcessorType --> "ownedDataPort *" DataPort
+
+VirtualProcessorType --> "ownedEventDataPort *" EventDataPort
+
+VirtualProcessorType --> "ownedEventPort *" EventPort
+
+VirtualProcessorType --> "ownedSubprogramAccess *" SubprogramAccess
+
+VirtualProcessorType --> "ownedSubprogramGroupAccess *" SubprogramGroupAccess
+
+VirtualProcessorImplementation --> "ownedVirtualBusSubcomponent *" VirtualBusSubcomponent
+
+VirtualProcessorImplementation --> "ownedVirtualProcessorSubcomponent *" VirtualProcessorSubcomponent
+
+BasicPropertyAssociation --> "property 1" BasicProperty
+
+BasicPropertyAssociation --> "ownedValue 1" PropertyExpression
+
+PropertyConstant --> "propertyType 1" PropertyType
+
+PropertyConstant --> "ownedPropertyType 0..1" PropertyType
+
+PropertyConstant --> "constantValue 0..1" PropertyExpression
+
+NumberValue --> "unit 0..1" UnitLiteral
+
+UnitLiteral --> "baseUnit 0..1" UnitLiteral
+
+UnitLiteral --> "factor 0..1" NumberValue
+
+ClassifierValue --> "classifier 1" Classifier
+
+RangeValue --> "minimum 1" PropertyExpression
+
+RangeValue --> "maximum 1" PropertyExpression
+
+RangeValue --> "delta 0..1" PropertyExpression
+
+Operation --> "ownedPropertyExpression 1..*" PropertyExpression
+
+RecordValue --> "ownedFieldValue *" BasicPropertyAssociation
+
+ListValue --> "ownedListElement *" PropertyExpression
+
+NamedValue --> "namedValue 1" AbstractNamedValue
+
+PropertySet --> "ownedPropertyType *" PropertyType
+
+PropertySet --> "ownedProperty *" Property
+
+PropertySet --> "ownedPropertyConstant *" PropertyConstant
+
+PropertySet --> "importedUnit *" ModelUnit
+
+PropertySet --> "ownedAnnexSubclause *" AnnexSubclause
+
+GlobalNamespace --> "package *" PublicPackageSection
+
+GlobalNamespace --> "propertySet *" PropertySet
+
+NumberType --> "ownedUnitsType 0..1" UnitsType
+
+NumberType --> "unitsType 0..1" UnitsType
+
+NumberType --> "range 0..1" NumericRange
+
+EnumerationType --> "ownedLiteral 1..*" EnumerationLiteral
+
+NumericRange --> "upperBound 1" PropertyExpression
+
+NumericRange --> "lowerBound 1" PropertyExpression
+
+ClassifierType --> "classifierReference 1..*" MetaclassReference
+
+RangeType --> "ownedNumberType 0..1" NumberType
+
+RangeType --> "numberType 1" NumberType
+
+RecordType --> "ownedField *" BasicProperty
+
+ReferenceType --> "namedElementReference 1..*" MetaclassReference
+
+ListType --> "ownedElementType 0..1" PropertyType
+
+ListType --> "elementType 1" PropertyType
+
+Comment --|> Element
+
+Type --|> NamedElement
+
+NamedElement --|> Element
+
+PropertyAssociation --|> Element
+
+Property --|> BasicProperty
+
+Property --|> AbstractNamedValue
+
+Property --|> ArraySizeProperty
+
+BasicProperty --|> TypedElement
+
+TypedElement --|> NamedElement
+
+PropertyType --|> Type
+
+PropertyExpression --|> Element
+
+MetaclassReference --|> PropertyOwner
+
+PropertyOwner --|> Element
+
+Classifier --|> Namespace
+
+Classifier --|> Type
+
+Namespace --|> NamedElement
+
+ClassifierFeature --|> NamedElement
+
+Generalization --|> DirectedRelationship
+
+DirectedRelationship --|> Relationship
+
+Relationship --|> Element
+
+AnnexSubclause --|> ModalElement
+
+ModalElement --|> NamedElement
+
+Mode --|> ModeFeature
+
+ModeFeature --|> ClassifierFeature
+
+Prototype --|> StructuralFeature
+
+Prototype --|> CalledSubprogram
+
+StructuralFeature --|> RefinableElement
+
+StructuralFeature --|> ClassifierFeature
+
+RefinableElement --|> NamedElement
+
+PrototypeBinding --|> Element
+
+ContainedNamedElement --|> Element
+
+ContainmentPathElement --|> Element
+
+ArrayRange --|> Element
+
+ModalPropertyValue --|> ModalElement
+
+BehavioralFeature --|> ClassifierFeature
+
+ArrayDimension --|> Element
+
+ArraySize --|> Element
+
+ArrayableElement --|> Element
+
+ComponentImplementationReference --|> Element
+
+ComponentImplementation --|> ComponentClassifier
+
+ComponentClassifier --|> Classifier
+
+ComponentClassifier --|> SubcomponentType
+
+ComponentClassifier --|> FeatureClassifier
+
+SubcomponentType --|> Type
+
+ModeTransition --|> ModeFeature
+
+ModeTransitionTrigger --|> Element
+
+Context --|> NamedElement
+
+TriggerPort --|> NamedElement
+
+ComponentType --|> ComponentClassifier
+
+Feature --|> StructuralFeature
+
+Feature --|> FeatureConnectionEnd
+
+Feature --|> ArrayableElement
+
+FeatureConnectionEnd --|> ConnectionEnd
+
+ConnectionEnd --|> NamedElement
+
+ComponentPrototype --|> Prototype
+
+ComponentPrototype --|> SubcomponentType
+
+ComponentPrototype --|> FeatureClassifier
+
+FlowSpecification --|> FlowFeature
+
+FlowSpecification --|> ModalPath
+
+FlowSpecification --|> FlowElement
+
+FlowFeature --|> StructuralFeature
+
+FlowFeature --|> Flow
+
+Flow --|> NamedElement
+
+ModalPath --|> ModalElement
+
+FlowElement --|> EndToEndFlowElement
+
+EndToEndFlowElement --|> NamedElement
+
+FlowEnd --|> Element
+
+TypeExtension --|> Generalization
+
+FeatureGroup --|> DirectedFeature
+
+FeatureGroup --|> Context
+
+FeatureGroup --|> FeatureGroupConnectionEnd
+
+FeatureGroup --|> CallContext
+
+DirectedFeature --|> Feature
+
+FeatureGroupConnectionEnd --|> ConnectionEnd
+
+FeatureGroupType --|> Classifier
+
+FeatureGroupType --|> FeatureType
+
+GroupExtension --|> Generalization
+
+BusAccess --|> Access
+
+BusAccess --|> Bus
+
+Access --|> Feature
+
+Access --|> AccessConnectionEnd
+
+AccessConnectionEnd --|> ConnectionEnd
+
+Bus --|> NamedElement
+
+BusSubcomponentType --|> Bus
+
+BusSubcomponentType --|> SubcomponentType
+
+BusSubcomponentType --|> FeatureClassifier
+
+DataAccess --|> Access
+
+DataAccess --|> Data
+
+DataAccess --|> FlowElement
+
+DataAccess --|> ParameterConnectionEnd
+
+DataAccess --|> PortConnectionEnd
+
+ParameterConnectionEnd --|> ConnectionEnd
+
+PortConnectionEnd --|> ConnectionEnd
+
+Data --|> NamedElement
+
+DataSubcomponentType --|> Data
+
+DataSubcomponentType --|> SubcomponentType
+
+DataSubcomponentType --|> FeatureClassifier
+
+DataPort --|> Port
+
+DataPort --|> Context
+
+DataPort --|> Data
+
+DataPort --|> ParameterConnectionEnd
+
+Port --|> DirectedFeature
+
+Port --|> PortConnectionEnd
+
+Port --|> TriggerPort
+
+EventDataPort --|> Port
+
+EventDataPort --|> Context
+
+EventDataPort --|> Data
+
+EventDataPort --|> ParameterConnectionEnd
+
+EventPort --|> Port
+
+Parameter --|> DirectedFeature
+
+Parameter --|> Context
+
+Parameter --|> ParameterConnectionEnd
+
+SubprogramAccess --|> Access
+
+SubprogramAccess --|> Subprogram
+
+Subprogram --|> NamedElement
+
+Subprogram --|> CalledSubprogram
+
+SubprogramSubcomponentType --|> SubcomponentType
+
+SubprogramSubcomponentType --|> Subprogram
+
+SubprogramSubcomponentType --|> FeatureClassifier
+
+SubprogramGroupAccess --|> Access
+
+SubprogramGroupAccess --|> SubprogramGroup
+
+SubprogramGroupAccess --|> CallContext
+
+SubprogramGroup --|> NamedElement
+
+SubprogramGroupSubcomponentType --|> SubcomponentType
+
+SubprogramGroupSubcomponentType --|> SubprogramGroup
+
+SubprogramGroupSubcomponentType --|> FeatureClassifier
+
+AbstractFeature --|> DirectedFeature
+
+AbstractFeature --|> TriggerPort
+
+FeaturePrototype --|> Prototype
+
+FeatureGroupPrototype --|> Prototype
+
+FeatureGroupPrototype --|> FeatureType
+
+Subcomponent --|> StructuralFeature
+
+Subcomponent --|> ModalElement
+
+Subcomponent --|> Context
+
+Subcomponent --|> FlowElement
+
+Subcomponent --|> ArrayableElement
+
+ModeBinding --|> Element
+
+FlowImplementation --|> ModalPath
+
+FlowImplementation --|> ClassifierFeature
+
+FlowImplementation --|> Flow
+
+FlowSegment --|> Element
+
+Connection --|> StructuralFeature
+
+Connection --|> ModalPath
+
+Connection --|> FlowElement
+
+ConnectedElement --|> Element
+
+ImplementationExtension --|> Generalization
+
+Realization --|> Generalization
+
+EndToEndFlow --|> FlowFeature
+
+EndToEndFlow --|> ModalPath
+
+EndToEndFlow --|> EndToEndFlowElement
+
+EndToEndFlowSegment --|> Element
+
+AbstractSubcomponent --|> Subcomponent
+
+AbstractSubcomponent --|> Abstract
+
+Abstract --|> NamedElement
+
+AbstractSubcomponentType --|> Abstract
+
+AbstractSubcomponentType --|> SubcomponentType
+
+AccessConnection --|> Connection
+
+ParameterConnection --|> Connection
+
+PortConnection --|> Connection
+
+FeatureConnection --|> Connection
+
+FeatureGroupConnection --|> Connection
+
+ProcessorFeature --|> StructuralFeature
+
+ProcessorFeature --|> ModalElement
+
+InternalFeature --|> StructuralFeature
+
+InternalFeature --|> ModalElement
+
+InternalFeature --|> FeatureConnectionEnd
+
+InternalFeature --|> PortConnectionEnd
+
+InternalFeature --|> TriggerPort
+
+EventSource --|> InternalFeature
+
+EventDataSource --|> InternalFeature
+
+PortProxy --|> ProcessorFeature
+
+PortProxy --|> FeatureConnectionEnd
+
+PortProxy --|> PortConnectionEnd
+
+PortProxy --|> TriggerPort
+
+SubprogramProxy --|> ProcessorFeature
+
+SubprogramProxy --|> AccessConnectionEnd
+
+SubprogramProxy --|> CalledSubprogram
+
+AnnexLibrary --|> NamedElement
+
+DefaultAnnexLibrary --|> AnnexLibrary
+
+DefaultAnnexSubclause --|> AnnexSubclause
+
+PublicPackageSection --|> PackageSection
+
+PackageSection --|> Namespace
+
+PackageRename --|> NamedElement
+
+AadlPackage --|> ModelUnit
+
+ModelUnit --|> NamedElement
+
+PrivatePackageSection --|> PackageSection
+
+ComponentTypeRename --|> NamedElement
+
+FeatureGroupTypeRename --|> NamedElement
+
+ComponentPrototypeBinding --|> PrototypeBinding
+
+ComponentPrototypeActual --|> ArrayableElement
+
+FeatureGroupPrototypeBinding --|> PrototypeBinding
+
+FeatureGroupPrototypeActual --|> FeaturePrototypeActual
+
+FeaturePrototypeActual --|> ArrayableElement
+
+FeaturePrototypeBinding --|> PrototypeBinding
+
+AccessSpecification --|> FeaturePrototypeActual
+
+PortSpecification --|> FeaturePrototypeActual
+
+FeaturePrototypeReference --|> FeaturePrototypeActual
+
+SubprogramCallSequence --|> BehavioralFeature
+
+SubprogramCallSequence --|> ModalElement
+
+SubprogramCall --|> BehavioralFeature
+
+SubprogramCall --|> Context
+
+BehavioredImplementation --|> ComponentImplementation
+
+AbstractType --|> ComponentType
+
+AbstractType --|> AbstractClassifier
+
+AbstractType --|> CallContext
+
+AbstractClassifier --|> ComponentClassifier
+
+AbstractClassifier --|> AbstractSubcomponentType
+
+AbstractClassifier --|> BusSubcomponentType
+
+AbstractClassifier --|> DataSubcomponentType
+
+AbstractClassifier --|> DeviceSubcomponentType
+
+AbstractClassifier --|> MemorySubcomponentType
+
+AbstractClassifier --|> ProcessorSubcomponentType
+
+AbstractClassifier --|> ProcessSubcomponentType
+
+AbstractClassifier --|> SubprogramGroupSubcomponentType
+
+AbstractClassifier --|> SubprogramSubcomponentType
+
+AbstractClassifier --|> SystemSubcomponentType
+
+AbstractClassifier --|> ThreadGroupSubcomponentType
+
+AbstractClassifier --|> ThreadSubcomponentType
+
+AbstractClassifier --|> VirtualBusSubcomponentType
+
+AbstractClassifier --|> VirtualProcessorSubcomponentType
+
+VirtualProcessorSubcomponentType --|> SubcomponentType
+
+VirtualProcessorSubcomponentType --|> VirtualProcessor
+
+VirtualProcessor --|> NamedElement
+
+VirtualBusSubcomponentType --|> SubcomponentType
+
+VirtualBusSubcomponentType --|> VirtualBus
+
+VirtualBus --|> NamedElement
+
+ThreadGroupSubcomponentType --|> SubcomponentType
+
+ThreadGroupSubcomponentType --|> ThreadGroup
+
+ThreadGroup --|> NamedElement
+
+ThreadSubcomponentType --|> SubcomponentType
+
+ThreadSubcomponentType --|> Thread
+
+Thread --|> NamedElement
+
+SystemSubcomponentType --|> SubcomponentType
+
+SystemSubcomponentType --|> System
+
+System --|> NamedElement
+
+ProcessSubcomponentType --|> Process
+
+ProcessSubcomponentType --|> SubcomponentType
+
+Process --|> NamedElement
+
+MemorySubcomponentType --|> Memory
+
+MemorySubcomponentType --|> SubcomponentType
+
+Memory --|> NamedElement
+
+DeviceSubcomponentType --|> Device
+
+DeviceSubcomponentType --|> SubcomponentType
+
+Device --|> NamedElement
+
+ProcessorSubcomponentType --|> Processor
+
+ProcessorSubcomponentType --|> SubcomponentType
+
+Processor --|> NamedElement
+
+AbstractImplementation --|> BehavioredImplementation
+
+AbstractImplementation --|> AbstractClassifier
+
+BusSubcomponent --|> Subcomponent
+
+BusSubcomponent --|> AccessConnectionEnd
+
+BusSubcomponent --|> Bus
+
+DataSubcomponent --|> Subcomponent
+
+DataSubcomponent --|> AccessConnectionEnd
+
+DataSubcomponent --|> Data
+
+DataSubcomponent --|> ParameterConnectionEnd
+
+DataSubcomponent --|> PortConnectionEnd
+
+DeviceSubcomponent --|> Subcomponent
+
+DeviceSubcomponent --|> Device
+
+MemorySubcomponent --|> Subcomponent
+
+MemorySubcomponent --|> Memory
+
+ProcessSubcomponent --|> Subcomponent
+
+ProcessSubcomponent --|> Process
+
+ProcessorSubcomponent --|> Subcomponent
+
+ProcessorSubcomponent --|> Processor
+
+SystemSubcomponent --|> Subcomponent
+
+SystemSubcomponent --|> System
+
+SubprogramSubcomponent --|> Subcomponent
+
+SubprogramSubcomponent --|> AccessConnectionEnd
+
+SubprogramSubcomponent --|> Subprogram
+
+SubprogramGroupSubcomponent --|> Subcomponent
+
+SubprogramGroupSubcomponent --|> AccessConnectionEnd
+
+SubprogramGroupSubcomponent --|> SubprogramGroup
+
+SubprogramGroupSubcomponent --|> CallContext
+
+ThreadSubcomponent --|> Subcomponent
+
+ThreadSubcomponent --|> Thread
+
+ThreadGroupSubcomponent --|> Subcomponent
+
+ThreadGroupSubcomponent --|> ThreadGroup
+
+VirtualBusSubcomponent --|> Subcomponent
+
+VirtualBusSubcomponent --|> VirtualBus
+
+VirtualProcessorSubcomponent --|> Subcomponent
+
+VirtualProcessorSubcomponent --|> VirtualProcessor
+
+AbstractPrototype --|> ComponentPrototype
+
+AbstractPrototype --|> AbstractSubcomponentType
+
+AbstractPrototype --|> BusSubcomponentType
+
+AbstractPrototype --|> DataSubcomponentType
+
+AbstractPrototype --|> DeviceSubcomponentType
+
+AbstractPrototype --|> MemorySubcomponentType
+
+AbstractPrototype --|> ProcessorSubcomponentType
+
+AbstractPrototype --|> ProcessSubcomponentType
+
+AbstractPrototype --|> SubprogramGroupSubcomponentType
+
+AbstractPrototype --|> SubprogramSubcomponentType
+
+AbstractPrototype --|> SystemSubcomponentType
+
+AbstractPrototype --|> ThreadGroupSubcomponentType
+
+AbstractPrototype --|> ThreadSubcomponentType
+
+AbstractPrototype --|> VirtualBusSubcomponentType
+
+AbstractPrototype --|> VirtualProcessorSubcomponentType
+
+BusClassifier --|> ComponentClassifier
+
+BusClassifier --|> BusSubcomponentType
+
+BusType --|> ComponentType
+
+BusType --|> BusClassifier
+
+BusImplementation --|> ComponentImplementation
+
+BusImplementation --|> BusClassifier
+
+BusPrototype --|> ComponentPrototype
+
+BusPrototype --|> BusSubcomponentType
+
+DataClassifier --|> ComponentClassifier
+
+DataClassifier --|> DataSubcomponentType
+
+DataType --|> ComponentType
+
+DataType --|> DataClassifier
+
+DataType --|> CallContext
+
+DataImplementation --|> ComponentImplementation
+
+DataImplementation --|> DataClassifier
+
+DataPrototype --|> ComponentPrototype
+
+DataPrototype --|> DataSubcomponentType
+
+DeviceClassifier --|> ComponentClassifier
+
+DeviceClassifier --|> DeviceSubcomponentType
+
+DeviceType --|> ComponentType
+
+DeviceType --|> DeviceClassifier
+
+DeviceImplementation --|> ComponentImplementation
+
+DeviceImplementation --|> DeviceClassifier
+
+DevicePrototype --|> ComponentPrototype
+
+DevicePrototype --|> DeviceSubcomponentType
+
+MemoryClassifier --|> ComponentClassifier
+
+MemoryClassifier --|> MemorySubcomponentType
+
+MemoryType --|> ComponentType
+
+MemoryType --|> MemoryClassifier
+
+MemoryImplementation --|> ComponentImplementation
+
+MemoryImplementation --|> MemoryClassifier
+
+MemoryPrototype --|> ComponentPrototype
+
+MemoryPrototype --|> MemorySubcomponentType
+
+SubprogramClassifier --|> ComponentClassifier
+
+SubprogramClassifier --|> SubprogramSubcomponentType
+
+SubprogramType --|> ComponentType
+
+SubprogramType --|> SubprogramClassifier
+
+SubprogramType --|> CallContext
+
+SubprogramImplementation --|> BehavioredImplementation
+
+SubprogramImplementation --|> SubprogramClassifier
+
+SubprogramPrototype --|> ComponentPrototype
+
+SubprogramPrototype --|> SubprogramSubcomponentType
+
+SubprogramGroupClassifier --|> ComponentClassifier
+
+SubprogramGroupClassifier --|> SubprogramGroupSubcomponentType
+
+SubprogramGroupType --|> ComponentType
+
+SubprogramGroupType --|> SubprogramGroupClassifier
+
+SubprogramGroupType --|> CallContext
+
+SubprogramGroupImplementation --|> ComponentImplementation
+
+SubprogramGroupImplementation --|> SubprogramGroupClassifier
+
+SubprogramGroupPrototype --|> ComponentPrototype
+
+SubprogramGroupPrototype --|> SubprogramGroupSubcomponentType
+
+SystemClassifier --|> ComponentClassifier
+
+SystemClassifier --|> SystemSubcomponentType
+
+SystemType --|> ComponentType
+
+SystemType --|> SystemClassifier
+
+SystemImplementation --|> ComponentImplementation
+
+SystemImplementation --|> SystemClassifier
+
+SystemPrototype --|> ComponentPrototype
+
+SystemPrototype --|> SystemSubcomponentType
+
+ProcessorClassifier --|> ComponentClassifier
+
+ProcessorClassifier --|> ProcessorSubcomponentType
+
+ProcessorType --|> ComponentType
+
+ProcessorType --|> ProcessorClassifier
+
+ProcessorImplementation --|> ComponentImplementation
+
+ProcessorImplementation --|> ProcessorClassifier
+
+ProcessorPrototype --|> ComponentPrototype
+
+ProcessorPrototype --|> ProcessorSubcomponentType
+
+ProcessClassifier --|> ComponentClassifier
+
+ProcessClassifier --|> ProcessSubcomponentType
+
+ProcessType --|> ComponentType
+
+ProcessType --|> ProcessClassifier
+
+ProcessImplementation --|> ComponentImplementation
+
+ProcessImplementation --|> ProcessClassifier
+
+ProcessPrototype --|> ComponentPrototype
+
+ProcessPrototype --|> ProcessSubcomponentType
+
+ThreadClassifier --|> ComponentClassifier
+
+ThreadClassifier --|> ThreadSubcomponentType
+
+ThreadType --|> ComponentType
+
+ThreadType --|> ThreadClassifier
+
+ThreadImplementation --|> BehavioredImplementation
+
+ThreadImplementation --|> ThreadClassifier
+
+ThreadPrototype --|> ComponentPrototype
+
+ThreadPrototype --|> ThreadSubcomponentType
+
+ThreadGroupClassifier --|> ComponentClassifier
+
+ThreadGroupClassifier --|> ThreadGroupSubcomponentType
+
+ThreadGroupType --|> ComponentType
+
+ThreadGroupType --|> ThreadGroupClassifier
+
+ThreadGroupImplementation --|> ComponentImplementation
+
+ThreadGroupImplementation --|> ThreadGroupClassifier
+
+ThreadGroupPrototype --|> ComponentPrototype
+
+ThreadGroupPrototype --|> ThreadGroupSubcomponentType
+
+VirtualBusClassifier --|> ComponentClassifier
+
+VirtualBusClassifier --|> VirtualBusSubcomponentType
+
+VirtualBusType --|> ComponentType
+
+VirtualBusType --|> VirtualBusClassifier
+
+VirtualBusImplementation --|> ComponentImplementation
+
+VirtualBusImplementation --|> VirtualBusClassifier
+
+VirtualBusPrototype --|> ComponentPrototype
+
+VirtualBusPrototype --|> VirtualBusSubcomponentType
+
+VirtualProcessorClassifier --|> ComponentClassifier
+
+VirtualProcessorClassifier --|> VirtualProcessorSubcomponentType
+
+VirtualProcessorType --|> ComponentType
+
+VirtualProcessorType --|> VirtualProcessorClassifier
+
+VirtualProcessorImplementation --|> ComponentImplementation
+
+VirtualProcessorImplementation --|> VirtualProcessorClassifier
+
+VirtualProcessorPrototype --|> ComponentPrototype
+
+VirtualProcessorPrototype --|> VirtualProcessorSubcomponentType
+
+BasicPropertyAssociation --|> Element
+
+PropertyConstant --|> TypedElement
+
+PropertyConstant --|> AbstractNamedValue
+
+PropertyConstant --|> ArraySizeProperty
+
+StringLiteral --|> PropertyValue
+
+PropertyValue --|> PropertyExpression
+
+NumberValue --|> PropertyValue
+
+UnitLiteral --|> EnumerationLiteral
+
+EnumerationLiteral --|> NamedElement
+
+EnumerationLiteral --|> AbstractNamedValue
+
+ClassifierValue --|> PropertyOwner
+
+ClassifierValue --|> PropertyValue
+
+ReferenceValue --|> ContainedNamedElement
+
+ReferenceValue --|> PropertyValue
+
+BooleanLiteral --|> PropertyValue
+
+RangeValue --|> PropertyValue
+
+IntegerLiteral --|> NumberValue
+
+RealLiteral --|> NumberValue
+
+Operation --|> PropertyExpression
+
+RecordValue --|> PropertyValue
+
+ComputedValue --|> PropertyValue
+
+ListValue --|> PropertyExpression
+
+NamedValue --|> PropertyValue
+
+PropertySet --|> Namespace
+
+PropertySet --|> ModelUnit
+
+GlobalNamespace --|> Namespace
+
+NonListType --|> PropertyType
+
+AadlBoolean --|> NonListType
+
+AadlString --|> NonListType
+
+AadlInteger --|> NumberType
+
+NumberType --|> NonListType
+
+UnitsType --|> EnumerationType
+
+EnumerationType --|> Namespace
+
+EnumerationType --|> NonListType
+
+NumericRange --|> Element
+
+AadlReal --|> NumberType
+
+ClassifierType --|> NonListType
+
+RangeType --|> NonListType
+
+RecordType --|> Namespace
+
+RecordType --|> NonListType
+
+RecordField --|> BasicProperty
+
+ReferenceType --|> NonListType
+
+ListType --|> PropertyType
+
+@enduml

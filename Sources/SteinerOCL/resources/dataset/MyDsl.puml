@@ -1,0 +1,549 @@
+@startuml MyDsl
+
+' classes '
+class Head{}
+
+class CompilationUnit{}
+
+class PackageStatement{
+    name: EString
+}
+
+class ImportStatement{
+    package: EString
+    object: EString
+}
+
+class TypeDeclaration{
+    doc: EString
+}
+
+class ClassDeclaration{
+    modifiers: EString
+    className: EString
+    extend: EString
+}
+
+class Interfaces{
+    keyword: EString
+    interfaces: EString
+}
+
+class ClassBody{}
+
+class ClassBodyDeclaration{}
+
+class ClassMemberDeclaration{}
+
+class StaticInitializer{}
+
+class ConstructorDeclaration{
+    modifiers: EString
+}
+
+class ConstructorDeclarator{
+    name: EString
+}
+
+class FormalParameter{
+    variable: EString
+}
+
+class Exceptions{
+    exceptions: EString
+}
+
+class ConstructorBody{}
+
+class ExplicitConstructorInvocation{
+    keyword: EString
+}
+
+class FieldDeclaration{
+    modifiers: EString
+}
+
+class VariableDeclarator{
+    name: EString
+}
+
+class VariableInitializer{}
+
+class MethodDeclaration{}
+
+class MethodHeader{
+    modifiers: EString
+}
+
+class ResultType{}
+
+class MethodDeclarator{
+    name: EString
+}
+
+class InterfaceDeclaration{
+    modifiers: EString
+    name: EString
+}
+
+class ExtendsInterfaces{
+    keyword: EString
+    interfaces: EString
+}
+
+class InterfaceBody{}
+
+class InterfaceMemberDeclaration{
+    modifiers: EString
+}
+
+class ConstantDeclaration{}
+
+class AbstractMethodDeclaration{}
+
+class ArrayInitializer{}
+
+class Type{
+    name: EString
+}
+
+class Block{}
+
+class BlockStatement{}
+
+class LocalVariableDeclaration{}
+
+class Statement{}
+
+class LabeledStatement{
+    label: EString
+}
+
+class StatementExpression{}
+
+class IfStatement{
+    condition: EBoolean
+}
+
+class SwitchStatement{}
+
+class WhileStatement{
+    condition: EBoolean
+}
+
+class DoStatement{
+    condition: EBoolean
+}
+
+class ForStatement{
+    condition: EBoolean
+}
+
+class ForInit{}
+
+class ForUpdate{}
+
+class BreakStatement{
+    reference: EString
+}
+
+class ContinueStatement{
+    reference: EString
+}
+
+class ReturnStatement{}
+
+class ThrowsStatement{}
+
+class SynchronizedStatement{}
+
+class TryStatement{}
+
+class ConstantExpression{}
+
+class Expression{}
+
+class AssignmentExpression{}
+
+class Assignment{
+    operator: EString
+}
+
+class LeftHandSide{}
+
+class ConditionalExpression{}
+
+class ConditionalOrExpression{
+    operators: EString
+}
+
+class ConditionalAndExpression{
+    operators: EString
+}
+
+class InclusiveOrExpression{
+    operators: EString
+}
+
+class ExclusiveOrExpression{
+    operators: EString
+}
+
+class AndExpression{
+    operators: EString
+}
+
+class EqualityExpression{
+    operators: EString
+}
+
+class RelationalExpression{
+    operators: EString
+    classes: EString
+}
+
+class ShiftExpression{
+    operators: EString
+}
+
+class AdditiveExpression{
+    operators: EString
+}
+
+class MultiplicativeExpression{
+    operators: EString
+}
+
+class CastExpression{
+    type: EString
+}
+
+class NoArrayExpression{
+    operator: EString
+}
+
+class PreDecrementExpression{}
+
+class PreIncrementExpression{}
+
+class NoArrayExpressionWithoutMinus{}
+
+class PostfixExpression{
+    reference: EString
+    operators: EString
+}
+
+class MethodInvocation{
+    method: EString
+    keyword: EString
+}
+
+class FieldAccess{
+    field: EString
+    keyword: EString
+}
+
+class Primary{
+    fields: EString
+}
+
+class PrimaryNoNewArray{
+    literal: EString
+    keyword: EString
+    method: EString
+    reference: EString
+}
+
+class PrimaryNewArray{}
+
+class ClassInstanceCreationExpression{
+    type: EString
+}
+
+class ArgumentList{}
+
+class ArrayCreationExpression{
+    type: EString
+    layers: EString
+}
+
+class ArrayExpression{}
+
+class ArrayAccess{
+    reference: EString
+}
+
+' associations '
+Head --> "program 0..1" CompilationUnit
+
+CompilationUnit --> "package 0..1" PackageStatement
+
+CompilationUnit --> "imports *" ImportStatement
+
+CompilationUnit --> "typeDeclarations *" TypeDeclaration
+
+TypeDeclaration --> "name 0..1" EObject
+
+ClassDeclaration --> "implements 0..1" Interfaces
+
+ClassDeclaration --> "body 0..1" ClassBody
+
+ClassBody --> "declarations *" ClassBodyDeclaration
+
+ClassBodyDeclaration --> "member 0..1" ClassMemberDeclaration
+
+ClassMemberDeclaration --> "field 0..1" FieldDeclaration
+
+ClassMemberDeclaration --> "method 0..1" MethodDeclaration
+
+StaticInitializer --> "code 0..1" Block
+
+ConstructorDeclaration --> "header 0..1" ConstructorDeclarator
+
+ConstructorDeclaration --> "throws 0..1" Exceptions
+
+ConstructorDeclaration --> "body 0..1" ConstructorBody
+
+ConstructorDeclarator --> "params *" FormalParameter
+
+FormalParameter --> "type 0..1" Type
+
+ConstructorBody --> "invocation 0..1" ExplicitConstructorInvocation
+
+ConstructorBody --> "declarations *" BlockStatement
+
+ExplicitConstructorInvocation --> "args 0..1" ArgumentList
+
+FieldDeclaration --> "type 0..1" Type
+
+FieldDeclaration --> "variables *" VariableDeclarator
+
+VariableDeclarator --> "value 0..1" VariableInitializer
+
+VariableInitializer --> "exp 0..1" Expression
+
+MethodDeclaration --> "signature 0..1" MethodHeader
+
+MethodDeclaration --> "body 0..1" Block
+
+MethodHeader --> "returnType 0..1" ResultType
+
+MethodHeader --> "header 0..1" MethodDeclarator
+
+MethodHeader --> "throws 0..1" Exceptions
+
+ResultType --> "type 0..1" Type
+
+MethodDeclarator --> "params *" FormalParameter
+
+InterfaceDeclaration --> "extends 0..1" ExtendsInterfaces
+
+InterfaceDeclaration --> "body 0..1" InterfaceBody
+
+InterfaceBody --> "declarations *" InterfaceMemberDeclaration
+
+ConstantDeclaration --> "type 0..1" Type
+
+ConstantDeclaration --> "constant 0..1" VariableDeclarator
+
+AbstractMethodDeclaration --> "returnType 0..1" ResultType
+
+AbstractMethodDeclaration --> "header 0..1" MethodDeclarator
+
+AbstractMethodDeclaration --> "throws 0..1" Exceptions
+
+ArrayInitializer --> "values *" VariableInitializer
+
+Block --> "declarations *" BlockStatement
+
+LocalVariableDeclaration --> "type 0..1" Type
+
+LocalVariableDeclaration --> "variables *" VariableDeclarator
+
+LabeledStatement --> "statement 0..1" Statement
+
+IfStatement --> "then 0..1" Statement
+
+IfStatement --> "else 0..1" Statement
+
+SwitchStatement --> "expression 0..1" Expression
+
+SwitchStatement --> "constants *" ConstantExpression
+
+SwitchStatement --> "statements *" BlockStatement
+
+WhileStatement --> "statement 0..1" Statement
+
+DoStatement --> "statement 0..1" Statement
+
+ForStatement --> "initExpr 0..1" ForInit
+
+ForStatement --> "updateExpr 0..1" ForUpdate
+
+ForStatement --> "statement 0..1" Statement
+
+ForInit --> "expressions *" StatementExpression
+
+ForInit --> "localVariable 0..1" LocalVariableDeclaration
+
+ForUpdate --> "expressions *" StatementExpression
+
+ReturnStatement --> "expression 0..1" Expression
+
+ThrowsStatement --> "expression 0..1" Expression
+
+SynchronizedStatement --> "expression 0..1" Expression
+
+SynchronizedStatement --> "body 0..1" Block
+
+TryStatement --> "tryBody 0..1" Block
+
+TryStatement --> "params *" FormalParameter
+
+TryStatement --> "catchesBody *" Block
+
+TryStatement --> "finallyBody 0..1" Block
+
+Assignment --> "object 0..1" LeftHandSide
+
+Assignment --> "value 0..1" AssignmentExpression
+
+ConditionalExpression --> "condition 0..1" ConditionalOrExpression
+
+ConditionalExpression --> "then 0..1" Expression
+
+ConditionalExpression --> "else 0..1" ConditionalExpression
+
+ConditionalOrExpression --> "operands *" ConditionalAndExpression
+
+ConditionalAndExpression --> "operands *" InclusiveOrExpression
+
+InclusiveOrExpression --> "operands *" ExclusiveOrExpression
+
+ExclusiveOrExpression --> "operands *" AndExpression
+
+AndExpression --> "operands *" EqualityExpression
+
+EqualityExpression --> "operands *" RelationalExpression
+
+RelationalExpression --> "operands *" ShiftExpression
+
+ShiftExpression --> "operands *" AdditiveExpression
+
+AdditiveExpression --> "operands *" MultiplicativeExpression
+
+MultiplicativeExpression --> "operands *" NoArrayExpression
+
+NoArrayExpression --> "operand 0..1" NoArrayExpression
+
+PostfixExpression --> "object 0..1" Primary
+
+MethodInvocation --> "args 0..1" ArgumentList
+
+MethodInvocation --> "object 0..1" Primary
+
+FieldAccess --> "object 0..1" Primary
+
+Primary --> "args *" ArgumentList
+
+Primary --> "dimensions *" ArrayExpression
+
+PrimaryNoNewArray --> "class 0..1" ClassInstanceCreationExpression
+
+PrimaryNewArray --> "array 0..1" ArrayCreationExpression
+
+ClassInstanceCreationExpression --> "args 0..1" ArgumentList
+
+ArgumentList --> "declarations *" Expression
+
+ArrayCreationExpression --> "dimensions *" ArrayExpression
+
+ArrayExpression --> "index 0..1" Expression
+
+ArrayAccess --> "array 0..1" PrimaryNoNewArray
+
+ArrayAccess --> "field 0..1" ArrayExpression
+
+StaticInitializer --|> ClassBodyDeclaration
+
+ConstructorDeclaration --|> ClassBodyDeclaration
+
+ConstantDeclaration --|> InterfaceMemberDeclaration
+
+AbstractMethodDeclaration --|> InterfaceMemberDeclaration
+
+ArrayInitializer --|> VariableInitializer
+
+Block --|> Statement
+
+LocalVariableDeclaration --|> BlockStatement
+
+Statement --|> BlockStatement
+
+LabeledStatement --|> Statement
+
+StatementExpression --|> Statement
+
+IfStatement --|> Statement
+
+SwitchStatement --|> Statement
+
+WhileStatement --|> Statement
+
+DoStatement --|> Statement
+
+ForStatement --|> Statement
+
+BreakStatement --|> Statement
+
+ContinueStatement --|> Statement
+
+ReturnStatement --|> Statement
+
+ThrowsStatement --|> Statement
+
+SynchronizedStatement --|> Statement
+
+TryStatement --|> Statement
+
+Expression --|> ConstantExpression
+
+Expression --|> PrimaryNoNewArray
+
+AssignmentExpression --|> Expression
+
+Assignment --|> StatementExpression
+
+Assignment --|> AssignmentExpression
+
+ConditionalExpression --|> AssignmentExpression
+
+CastExpression --|> NoArrayExpressionWithoutMinus
+
+PreDecrementExpression --|> StatementExpression
+
+PreDecrementExpression --|> NoArrayExpression
+
+PreIncrementExpression --|> StatementExpression
+
+PreIncrementExpression --|> NoArrayExpression
+
+NoArrayExpressionWithoutMinus --|> NoArrayExpression
+
+PostfixExpression --|> StatementExpression
+
+PostfixExpression --|> NoArrayExpressionWithoutMinus
+
+MethodInvocation --|> StatementExpression
+
+FieldAccess --|> LeftHandSide
+
+PrimaryNoNewArray --|> Primary
+
+PrimaryNewArray --|> Primary
+
+ClassInstanceCreationExpression --|> StatementExpression
+
+ArrayAccess --|> LeftHandSide
+
+@enduml

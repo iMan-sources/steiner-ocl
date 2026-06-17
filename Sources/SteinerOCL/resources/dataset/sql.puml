@@ -1,0 +1,400 @@
+@startuml sql
+
+' classes '
+enum CharacterStringTypeKind{
+    CHARACTER
+    CHAR
+    CHARACTER_VARYING
+    CHAR_VARYING
+    VARCHAR
+}
+
+enum NationalCharacterStringTypeKind{
+    NATIONAL_CHARACTER
+    NATIONAL_CHAR
+    NCHAR
+    NATIONAL_CHARACTER_VARYING
+    NATIONAL_CHAR_VARYING
+    NCHAR_VARYING
+}
+
+enum BinaryLargeObjectStringTypeKind{
+    BINARY_LARGE_OBJECT
+    BLOB
+}
+
+enum ExactNumericTypeKind{
+    NUMERIC
+    DECIMAL
+    DEC
+    SMALLINT
+    INTEGER
+    INT
+    BIGINT
+}
+
+enum ApproximateNumericTypeKind{
+    FLOAT
+    REAL
+    DOUBLE_PRECISION
+}
+
+enum Multiplier{
+    K
+    M
+    G
+}
+
+enum CharLengthUnits{
+    CHARACTERS
+    CODE_UNITS
+    OCTETS
+}
+
+enum DatetimeValueFunctionKind{
+    CURRENT_DATE
+    CURRENT_TIME
+    LOCALTIME
+    CURRENT_TIMESTAMP
+    LOCALTIMESTAMP
+}
+
+enum TableScope{
+    PERSISTENT
+    GLOBAL_TEMPORARY
+    LOCAL_TEMPORARY
+}
+
+enum UniqueSpecificationKind{
+    UNIQUE
+    PRIMARY_KEY
+}
+
+class Dummy{}
+
+class SQLScript{}
+
+abstract class DirectSQLStatement{}
+
+abstract class Separator{}
+
+abstract class Comment{
+    value: EString
+}
+
+class SimpleComment{}
+
+class BracketedComment{}
+
+abstract class Statement{}
+
+class SchemaQualifiedName{
+    catalogName: EString
+    schemaName: EString
+    name: EString
+}
+
+abstract class Literal{}
+
+abstract class GeneralLiteral{}
+
+class CharacterStringLiteral{}
+
+class NationalCharacterStringLiteral{
+    values: EString
+}
+
+abstract class DatetimeLiteral{}
+
+class BooleanLiteral{
+    value: EBooleanObject
+}
+
+class DateLiteral{
+    value: DateType
+}
+
+class TimeLiteral{
+    value: TimeType
+}
+
+class TimestampLiteral{
+    value: TimestampType
+}
+
+class ExactNumericLiteral{
+    value: EBigDecimal
+}
+
+class ApproximateNumericLiteral{
+    value: EDouble
+}
+
+abstract class NumericLiteral{}
+
+abstract class DataType{}
+
+abstract class PredefinedType{}
+
+class CharacterStringType{
+    kind: CharacterStringTypeKind
+    length: UnsignedInteger
+}
+
+class NationalCharacterStringType{
+    kind: NationalCharacterStringTypeKind
+    length: UnsignedInteger
+}
+
+class BinaryLargeObjectStringType{
+    kind: BinaryLargeObjectStringTypeKind
+}
+
+abstract class NumericType{}
+
+class BooleanType{}
+
+abstract class DatetimeType{}
+
+class ExactNumericType{
+    kind: ExactNumericTypeKind
+    precision: UnsignedInteger
+    scale: UnsignedInteger
+}
+
+class ApproximateNumericType{
+    kind: ApproximateNumericTypeKind
+    precision: UnsignedInteger
+}
+
+class LargeObjectLength{
+    value: UnsignedInteger
+    multiplier: Multiplier
+    units: CharLengthUnits
+}
+
+class DateType{}
+
+class TimeType{
+    precision: UnsignedInteger
+    withTimeZone: EBooleanObject
+}
+
+class TimestampType{
+    precision: UnsignedInteger
+    withTimeZone: EBooleanObject
+}
+
+class DatetimeValueFunction{
+    kind: DatetimeValueFunctionKind
+    precision: UnsignedInteger
+}
+
+abstract class ImplicitlyTypedValueSpecification{}
+
+class NullSpecification{}
+
+class TableDefinition{
+    label: EString
+    scope: TableScope
+}
+
+class TableElementList{}
+
+abstract class TableElement{}
+
+class Column{
+    name: EString
+}
+
+abstract class TableConstraint{}
+
+abstract class TableContentsSource{}
+
+abstract class DefaultOption{}
+
+abstract class ColumnConstraint{}
+
+class NotNullColumnConstraint{}
+
+class UniqueColumnConstraint{}
+
+class ReferentialColumnConstraint{}
+
+abstract class SQLSchemaStatement{}
+
+abstract class SQLSchemaDefinitionStatement{}
+
+class LiteralDefaultOption{}
+
+class DatetimeValueFunctionDefaultOption{}
+
+class ImplicitlyTypedValueSpecificationDefaultOption{}
+
+class UniqueTableConstraint{}
+
+class ReferentialTableConstraint{}
+
+abstract class UniqueConstraint{
+    kind: UniqueSpecificationKind
+}
+
+abstract class ReferentialConstraint{}
+
+class TableReference{
+    catalogName: EString
+    schemaName: EString
+}
+
+abstract class TableColumnsConstraint{}
+
+' associations '
+SQLScript --> "statements *" Statement
+
+CharacterStringLiteral --> "characterSetName 0..1" SchemaQualifiedName
+
+NationalCharacterStringLiteral --> "separators *" Separator
+
+CharacterStringType --> "characterSetName 0..1" SchemaQualifiedName
+
+CharacterStringType --> "collationName 0..1" SchemaQualifiedName
+
+NationalCharacterStringType --> "collationName 0..1" SchemaQualifiedName
+
+BinaryLargeObjectStringType --> "length 0..1" LargeObjectLength
+
+TableDefinition --> "schemaQualifiedName 1" SchemaQualifiedName
+
+TableDefinition "contentsSource 1" -- "owner 1" TableContentsSource
+
+TableElementList "elements 1..*" -- "owner 1" TableElement
+
+Column --> "dataType 1" DataType
+
+Column "defaultOption 0..1" -- "owner 1" DefaultOption
+
+Column "constraint 0..1" -- "owner 1" ColumnConstraint
+
+Column --> "collationName 0..1" SchemaQualifiedName
+
+TableConstraint --> "schemaQualifiedName 0..1" SchemaQualifiedName
+
+ColumnConstraint --> "schemaQualifiedName 0..1" SchemaQualifiedName
+
+LiteralDefaultOption --> "literal 1" Literal
+
+DatetimeValueFunctionDefaultOption --> "function 1" DatetimeValueFunction
+
+ImplicitlyTypedValueSpecificationDefaultOption --> "specification 1" ImplicitlyTypedValueSpecification
+
+ReferentialConstraint --> "referencedColumns *" Column
+
+ReferentialConstraint --> "referencedTable 1" TableReference
+
+TableReference --> "target 1" TableDefinition
+
+TableColumnsConstraint --> "columns 1..*" Column
+
+DirectSQLStatement --|> Statement
+
+Separator --|> Statement
+
+Comment --|> Separator
+
+SimpleComment --|> Comment
+
+BracketedComment --|> Comment
+
+GeneralLiteral --|> Literal
+
+CharacterStringLiteral --|> NationalCharacterStringLiteral
+
+NationalCharacterStringLiteral --|> GeneralLiteral
+
+DatetimeLiteral --|> GeneralLiteral
+
+BooleanLiteral --|> GeneralLiteral
+
+DateLiteral --|> DatetimeLiteral
+
+TimeLiteral --|> DatetimeLiteral
+
+TimestampLiteral --|> DatetimeLiteral
+
+ExactNumericLiteral --|> NumericLiteral
+
+ApproximateNumericLiteral --|> NumericLiteral
+
+NumericLiteral --|> Literal
+
+PredefinedType --|> DataType
+
+CharacterStringType --|> PredefinedType
+
+NationalCharacterStringType --|> PredefinedType
+
+BinaryLargeObjectStringType --|> PredefinedType
+
+NumericType --|> PredefinedType
+
+BooleanType --|> PredefinedType
+
+DatetimeType --|> PredefinedType
+
+ExactNumericType --|> NumericType
+
+ApproximateNumericType --|> NumericType
+
+DateType --|> DatetimeType
+
+TimeType --|> DatetimeType
+
+TimestampType --|> DatetimeType
+
+NullSpecification --|> ImplicitlyTypedValueSpecification
+
+TableDefinition --|> SQLSchemaDefinitionStatement
+
+TableDefinition --|> EObject
+
+TableElementList --|> TableContentsSource
+
+Column --|> TableElement
+
+TableConstraint --|> TableElement
+
+TableConstraint --|> EObject
+
+ColumnConstraint --|> EObject
+
+NotNullColumnConstraint --|> ColumnConstraint
+
+UniqueColumnConstraint --|> UniqueConstraint
+
+UniqueColumnConstraint --|> ColumnConstraint
+
+ReferentialColumnConstraint --|> ReferentialConstraint
+
+ReferentialColumnConstraint --|> ColumnConstraint
+
+SQLSchemaStatement --|> DirectSQLStatement
+
+SQLSchemaDefinitionStatement --|> SQLSchemaStatement
+
+LiteralDefaultOption --|> DefaultOption
+
+DatetimeValueFunctionDefaultOption --|> DefaultOption
+
+ImplicitlyTypedValueSpecificationDefaultOption --|> DefaultOption
+
+UniqueTableConstraint --|> UniqueConstraint
+
+UniqueTableConstraint --|> TableColumnsConstraint
+
+ReferentialTableConstraint --|> ReferentialConstraint
+
+ReferentialTableConstraint --|> TableColumnsConstraint
+
+TableColumnsConstraint --|> TableConstraint
+
+@enduml
